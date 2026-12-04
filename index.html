@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#075e54">
+<title>WhatsApp Marketing Pro – Premium UI</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef3f0;--card:#fff;--ink:#0b2a22;--mut:#3d5a4f;--line:#d9e5de;--em:#075e54;--em2:#128c7e;--wa:#25d366;--gold:#25d366;--gold2:#7df3a8;--red:#e5484d;--amb:#f5a524;--sh:rgba(7,94,84,.12);--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b2a22' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0b141a;--card:#16242b;--ink:#e9edef;--mut:#b7c7c0;--line:#25363f;--sh:rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--bg:#0b141a;--card:#16242b;--ink:#e9edef;--mut:#b7c7c0;--line:#25363f;--sh:rgba(0,0,0,.6);--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9edef' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;display:flex;justify-content:center;align-items:center;overflow:hidden;overscroll-behavior:none}
+button,input,select,textarea{font-family:inherit;touch-action:manipulation}
+:focus-visible{outline:3px solid rgba(37,211,102,.6);outline-offset:2px}
+@media(hover:hover){*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}}
+@media(hover:none){*{scrollbar-width:none}*::-webkit-scrollbar{display:none}}
+
+/* ---------- App shell ---------- */
+.ph{width:100%;height:100vh;height:100dvh;background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"v" "made" "nav";overflow:hidden;position:relative}
+#v{grid-area:v;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.made{grid-area:made;text-align:center;font-size:12px;font-weight:600;padding:5px 8px;color:#e7f6ee;background:#075e54;border-top:2px solid #25d366}
+.nav{grid-area:nav;display:flex;background:var(--card);border-top:1px solid var(--line);padding:2px 4px calc(2px + env(safe-area-inset-bottom,0px))}
+.nav button{flex:1;min-width:0;min-height:56px;margin:2px;background:none;border:0;border-radius:14px;padding:6px 0;color:var(--mut);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav button.on{color:#0d7a6c;background:rgba(37,211,102,.16)}
+.nav i{display:block;font-style:normal;font-size:20px;line-height:1.3}
+.toast{position:absolute;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(16px);max-width:calc(100% - 32px);width:max-content;text-align:center;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+/* ---------- Headers ---------- */
+.hd{background:linear-gradient(135deg,#075e54,#0d7a6c);color:#fff;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 20px;flex:none;position:relative}
+.hd.sm{position:sticky;top:0;z-index:6;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;box-shadow:0 2px 10px rgba(7,94,84,.25)}
+.hd.sm .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd button.bk{flex:none;background:rgba(255,255,255,.16);border:0;color:#fff;width:42px;height:42px;border-radius:12px;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{flex:none;width:44px;height:44px;border-radius:14px;background:#25d366;display:grid;place-items:center;font-size:22px;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.vip{margin-left:auto;background:#25d366;color:#04331f;font-weight:800;font-size:12px;padding:4px 10px;border-radius:12px}
+.hero{background:linear-gradient(160deg,#0d7a6c 0,#075e54 60%,#054a42 100%);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 76px;position:relative;overflow:hidden;flex:none}
+.hero:before{content:'';position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;border:1px solid rgba(255,255,255,.18);box-shadow:0 0 0 26px rgba(255,255,255,.04),0 0 0 56px rgba(255,255,255,.03);pointer-events:none}
+.hero:after{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.5px);background-size:16px 16px;pointer-events:none}
+.hero .top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.bt{flex:1;min-width:0}
+.bt b{display:block;font-size:clamp(15px,4.4vw,17px);line-height:1.25}
+.bt small{display:block;color:var(--gold2);font-size:12px;line-height:1.3}
+.gr{margin-top:18px;position:relative;z-index:1}
+.gr small{color:#c9ecd9;font-size:13px}
+.gr h2{font-size:clamp(19px,5.6vw,24px);line-height:1.25;font-weight:700;margin-top:2px}
+
+/* Notification bell (fixed: real button, SVG icon, badge sits cleanly on the corner) */
+.bell{flex:none;margin-left:auto;position:relative;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.16);border:0;color:#fff;display:grid;place-items:center;cursor:pointer}
+.bell svg{display:block}
+.bell u{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e5484d;color:#fff;border:2px solid #0d7a6c;font-size:11px;font-weight:700;line-height:16px;text-align:center;text-decoration:none;font-variant-numeric:tabular-nums;box-sizing:border-box}
+.net{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,.14);color:#9ff0bf}
+.net.off{background:#f5a524;color:#3a2400}
+
+/* ---------- Performance card ---------- */
+.perf{margin:-58px 14px 0;position:relative;border-radius:22px;padding:14px;color:#fff;background:#0a5f55;border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 24px rgba(5,60,52,.3);flex:none}
+.perf small{color:#e6f7ee}
+.big{font-size:clamp(28px,9vw,34px);font-weight:800;color:#fff;line-height:1.1;margin:2px 0}
+.up{font-size:12px;color:#9ff0bf;font-weight:800}
+.rg{width:84px;height:84px;border-radius:50%;display:grid;place-content:center;text-align:center;background:conic-gradient(#25d366 calc(var(--p)*1%),rgba(255,255,255,.2) 0);position:relative}
+.rg:before{content:'';position:absolute;inset:7px;border-radius:50%;background:#0a5f55}
+.rg b,.rg small{position:relative}.rg b{font-size:18px}.rg small{font-size:11px;color:#e6f7ee}
+
+/* ---------- Layout blocks ---------- */
+.main{padding:14px 14px 22px;flex:1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:-26px 14px 0;position:relative}
+.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 8px;text-align:center;box-shadow:0 8px 20px var(--sh)}
+.st b{font-size:20px;display:block;color:var(--em2)}.st small{color:var(--mut);font-size:12px}
+h3{font-size:15px;margin:16px 0 8px}
+.sec{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin:22px 0 10px;color:var(--ink)}
+.sec:before{content:'';width:4px;height:16px;border-radius:2px;background:#25d366;flex:none}
+.sec:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#0d7a6c66,transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+.card small{font-size:12px;color:var(--mut);font-weight:500}.card b{font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>*{flex:1 1 96px;min-width:0}.row>.fx{flex:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.chip.on{background:#0d7a6c;border-color:#0d7a6c;color:#fff}
+.it{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);min-height:56px}
+.it>div{min-width:0;overflow-wrap:anywhere}
+.it small{display:block;color:var(--mut);font-size:12px;font-weight:500}
+.it select{width:auto;min-width:120px;max-width:50%}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#128c7e,#25d366);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.tag{margin-left:auto;flex:none;font-size:12px;font-weight:800;padding:4px 10px;border-radius:10px;background:#e1f3ea;color:#0a6b4a;white-space:nowrap}
+.tag.a{background:#fdf0cf;color:#7a4f00}.tag.r{background:#fde5e5;color:#c62d32}.tag.x{background:var(--line);color:var(--mut)}
+:root[data-theme=dark] .tag{background:rgba(37,211,102,.16);color:#7df3a8}:root[data-theme=dark] .tag.a{background:rgba(245,165,36,.18);color:#ffcf7a}:root[data-theme=dark] .tag.r{background:rgba(229,72,77,.2);color:#ff9a9d}:root[data-theme=dark] .tag.x{background:var(--line);color:var(--mut)}
+.ln{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;min-height:54px;border-bottom:1px solid var(--line)}
+.ln>span:first-child{min-width:0}
+
+/* ---------- Form controls ---------- */
+label.l{display:block;font-size:13px;color:var(--mut);font-weight:600;margin:12px 0 5px}
+input,select,textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:16px;line-height:1.3}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:.7}
+input:focus,select:focus,textarea:focus{border-color:#128c7e;outline:3px solid rgba(37,211,102,.25);outline-offset:0}
+textarea{min-height:96px;resize:vertical}
+/* Select: native arrow removed, custom chevron with proper spacing (fixes cramped arrow) */
+select{-webkit-appearance:none;appearance:none;padding-right:44px;background-image:var(--chev);background-repeat:no-repeat;background-position:right 16px center;background-size:16px;cursor:pointer;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+select option{background:var(--card);color:var(--ink)}
+input[type=date],input[type=datetime-local]{-webkit-appearance:none;appearance:none;min-width:0;text-align:left}
+input[type=range]{padding:0;min-height:32px;border:0;background:none;accent-color:#128c7e}
+input[type=file]{display:none}
+.btn{width:100%;min-height:48px;border:0;border-radius:13px;padding:12px 16px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(135deg,#0d7a6c,#0b8a5e);box-shadow:0 4px 10px rgba(7,94,84,.25);cursor:pointer;margin-top:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.g{background:#25d366;color:#04331f;box-shadow:none}
+.btn.o{background:transparent;color:#0d7a6c;border:1.5px solid #0d7a6c;box-shadow:none}
+.btn.r{background:#d93a40;box-shadow:none}.btn.a{background:#f5a524;color:#2b1c00;box-shadow:none}
+.btn:active,.chip:active{transform:scale(.97)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.row>.btn{margin-top:0}
+:root[data-theme=dark] .btn.o,:root[data-theme=dark] .nav button.on{color:#4be08a;border-color:#4be08a}
+.sw{position:relative;width:50px;height:30px;flex:none;margin:0;display:block}
+.sw input{opacity:0;position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;z-index:1;cursor:pointer}
+.sw span{position:absolute;inset:0;background:#aebdb5;border-radius:15px;transition:.2s}
+.sw span:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw input:checked+span{background:#25d366}.sw input:checked+span:after{left:23px}
+.sw input:focus-visible+span{outline:3px solid rgba(37,211,102,.6);outline-offset:2px}
+
+/* ---------- Home ---------- */
+.conn{margin:14px 14px 0;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-left:5px solid #25d366;border-radius:16px;padding:12px;cursor:pointer;box-shadow:0 4px 12px var(--sh);flex:none}
+.conn.off{border-left-color:#f5a524}.conn .cl{flex:1;min-width:0}.conn b{display:block;font-weight:700}.conn small{color:var(--mut);display:block;font-size:12px;font-weight:500;overflow-wrap:anywhere}
+.cb{flex:none;background:#0d7a6c;color:#fff;font-weight:700;font-size:13px;padding:8px 12px;border-radius:12px;white-space:nowrap}
+.dots{display:flex;gap:6px;flex:none}.dots s{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots s.on{background:#25d366;box-shadow:0 0 0 3px rgba(37,211,102,.22)}
+.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qa button{background:none;border:0;color:var(--ink);font-size:12px;font-weight:700;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+.qa i{font-style:normal;font-size:22px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 10px var(--sh),0 0 0 3px rgba(37,211,102,.2)}
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.kp>div{background:var(--card);border:1px solid var(--line);border-left:4px solid #25d366;border-radius:16px;padding:10px 12px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center;box-shadow:0 3px 10px var(--sh)}
+.kp i{font-style:normal;font-size:22px;grid-row:span 2;width:40px;height:40px;border-radius:12px;background:rgba(37,211,102,.14);display:grid;place-items:center}
+.kp b{font-size:22px;line-height:1.1;font-weight:700}.kp small{color:var(--mut);font-size:12px;font-weight:500}
+.fb{background:#e3f4ea;color:#0b3d2e;border:1px solid #b9dfc8;cursor:pointer}.fb small{display:block;color:#35574a}
+:root[data-theme=dark] .fb{background:#1b3a2f;color:#d7f5e4;border-color:#2c5a48}:root[data-theme=dark] .fb small{color:#b7d8c6}
+.pb{height:8px;border-radius:6px;background:var(--line);margin-top:10px;overflow:hidden}
+.pb span{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#0d7a6c,#25d366,#0d7a6c);background-size:200% 100%;animation:sh 2.4s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tl{border:0;border-radius:18px;min-height:98px;padding:12px 6px;color:#fff;font-size:13px;font-weight:700;line-height:1.2;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 5px 12px rgba(7,94,84,.22);position:relative;overflow:hidden;overflow-wrap:anywhere}
+.tl:before{content:'';position:absolute;inset:0 0 55% 0;background:linear-gradient(rgba(255,255,255,.16),transparent);pointer-events:none}
+.tl i{font-style:normal;font-size:24px;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center;position:relative}
+.tl:active{transform:scale(.95)}
+.grid .tl:nth-child(3n+1){background:linear-gradient(160deg,#0e8a52,#0a7140)}
+.grid .tl:nth-child(3n+2){background:linear-gradient(160deg,#0d7a6c,#075e54)}
+.grid .tl:nth-child(3n){background:linear-gradient(160deg,#1f81a8,#17708f)}
+.lg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lt{min-height:64px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:10px 12px;display:flex;gap:10px;align-items:center;text-align:left;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 3px 10px var(--sh)}
+.lt>div{min-width:0;overflow-wrap:anywhere}
+.lt i{font-style:normal;font-size:21px;width:40px;height:40px;border-radius:12px;background:rgba(37,211,102,.16);display:grid;place-items:center;flex:none}
+.lt small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+.lt:active,.conn:active{transform:scale(.98)}
+.fab{position:sticky;bottom:12px;align-self:flex-end;margin:0 14px 12px 0;min-height:50px;border:0;border-radius:26px;padding:13px 20px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(135deg,#0d7a6c,#1fae62);box-shadow:0 8px 20px rgba(7,94,84,.4);cursor:pointer;z-index:3;flex:none}
+
+/* ---------- Other screens ---------- */
+canvas{width:100%;height:auto;border-radius:14px;background:#fff;display:block}
+.ring{width:150px;height:150px;border-radius:50%;margin:12px auto;display:grid;place-items:center;background:conic-gradient(#25d366 calc(var(--p)*1%),var(--line) 0)}
+.ring b{width:120px;height:120px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:32px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.four div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 2px;font-size:12px;font-weight:500;color:var(--ink)}
+.four b{display:block;font-size:20px;font-weight:700}
+.bub{max-width:86%;padding:9px 12px;border-radius:14px;margin:6px 0;background:var(--card);border:1px solid var(--line);overflow-wrap:anywhere}
+.bub.me{margin-left:auto;background:#dcf8c6;color:#0b2a22;border-color:#c1ecaa}
+:root[data-theme=dark] .bub.me{background:#0b5d4f;color:#fff;border-color:#0b5d4f}
+.chatbar{position:sticky;bottom:0;margin-top:auto;padding:8px 0 4px;background:var(--bg)}
+.nt{cursor:pointer}.nt.un{border-left:4px solid #25d366;background:linear-gradient(90deg,rgba(37,211,102,.12),transparent)}
+.ni{font-style:normal;font-size:20px;width:40px;height:40px;border-radius:12px;background:rgba(37,211,102,.16);display:grid;place-items:center;flex:none!important}
+
+/* ---------- Small phones ---------- */
+@media(max-width:359px){
+ .lg{grid-template-columns:minmax(0,1fr)}
+ .conn .dots{display:none}
+ .tl{font-size:12px;min-height:92px}
+ .four div{font-size:11px}
+ .main{padding-left:12px;padding-right:12px}
+}
+@media(max-height:480px){.made{display:none}.hero{padding-bottom:70px}}
+
+/* ---------- Tablet & desktop: sidebar navigation ---------- */
+@media(min-width:768px){
+ body{padding:20px}
+ .ph{max-width:980px;height:min(900px,calc(100dvh - 40px));border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 60px var(--sh);grid-template-columns:96px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"nav v" "nav made"}
+ .nav{flex-direction:column;justify-content:flex-start;gap:4px;border-top:0;border-right:1px solid var(--line);padding:14px 6px}
+ .nav button{flex:none;margin:0;min-height:68px}
+ .toast{bottom:56px}
+ .main{padding:18px 22px 28px}
+ .conn,.perf,.stats{margin-left:22px;margin-right:22px}
+ .kp{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .lg{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .hero{padding-left:22px;padding-right:22px}
+ .fab{margin-right:22px}
+}
+@media(min-width:768px) and (max-width:1023px){.lg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.pb span{animation:none}*{transition:none!important}}
+
+/* ---------- Header help button + home help card ---------- */
+.hd button.bk svg,.hb svg,.bell svg{display:block}
+.hb{flex:none;height:42px;min-width:42px;padding:0 12px;border-radius:12px;border:0;background:rgba(255,255,255,.16);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:700;cursor:pointer}
+.hb.sq{width:44px;height:44px;padding:0;border-radius:14px;margin-left:auto}
+.hero .bell{margin-left:0}
+@media(max-width:359px){.hb span{display:none}}
+.aihelp{margin:12px 14px 0;flex:none;display:flex;align-items:center;gap:12px;text-align:left;width:calc(100% - 28px);padding:12px;border-radius:16px;border:1px dashed #0d7a6c;background:rgba(37,211,102,.1);color:var(--ink);cursor:pointer}
+.aihelp i{flex:none;width:42px;height:42px;border-radius:12px;background:#0d7a6c;color:#fff;display:grid;place-items:center}
+.aihelp div{min-width:0}.aihelp b{display:block;font-size:14px}.aihelp small{display:block;color:var(--mut);font-size:12px;font-weight:500}
+@media(min-width:768px){.aihelp{margin-left:22px;margin-right:22px;width:calc(100% - 44px)}}
+
+/* ---------- AI helper sheet ---------- */
+.ai{position:absolute;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.ai[hidden]{display:none}
+.ai-bd{position:absolute;inset:0;background:rgba(3,30,25,.5)}
+.ai-sh{position:relative;width:100%;max-width:580px;height:min(88%,700px);background:var(--bg);border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.3);animation:aiup .25s ease-out}
+@keyframes aiup{from{transform:translateY(28px);opacity:0}}
+.ai-h{flex:none;display:flex;align-items:center;gap:8px;padding:12px 10px 12px 14px;background:linear-gradient(135deg,#075e54,#0d7a6c);color:#fff}
+.ai-lg{flex:none;width:40px;height:40px;border-radius:12px;background:#25d366;color:#04331f;display:grid;place-items:center}
+.ai-t{flex:1;min-width:0}.ai-t b{display:block;font-size:16px;line-height:1.2}.ai-t small{display:block;font-size:12px;color:#c9ecd9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-ib{flex:none;min-width:40px;height:40px;padding:0 10px;border-radius:12px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;cursor:pointer}
+.ai-ib[aria-pressed=true]{background:#25d366;color:#04331f}
+.ai-m{flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.am{max-width:90%;padding:10px 13px;border-radius:16px;white-space:pre-line;overflow-wrap:anywhere;line-height:1.5;font-size:15px}
+.am.bot{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px;align-self:flex-start}
+.am.me{background:#dcf8c6;color:#0b2a22;align-self:flex-end;border-bottom-right-radius:5px}
+:root[data-theme=dark] .am.me{background:#0b5d4f;color:#fff}
+.am .aigo{display:flex;margin-top:10px;width:100%;background:#0d7a6c;border-color:#0d7a6c;color:#fff;white-space:normal}
+.am.typ{display:flex;gap:5px;padding:14px}
+.am.typ i{width:8px;height:8px;border-radius:50%;background:var(--mut);animation:aib 1s infinite}
+.am.typ i:nth-child(2){animation-delay:.15s}.am.typ i:nth-child(3){animation-delay:.3s}
+@keyframes aib{0%,80%,100%{opacity:.25;transform:none}40%{opacity:1;transform:translateY(-3px)}}
+.ai-c{flex:none;display:flex;gap:8px;overflow-x:auto;padding:4px 14px 10px}
+.ai-c .chip{flex:none;white-space:nowrap}
+.ai-f{flex:none;display:flex;align-items:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}
+.ai-f input{flex:1;min-width:0;border-radius:24px;padding:11px 16px}
+.ic{flex:none;width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer}
+.ic.mic{background:var(--bg);color:#0d7a6c;border:1px solid var(--line)}
+.ic.mic.on{background:#e5484d;color:#fff;border-color:#e5484d;animation:aipl 1.2s infinite}
+.ic.snd{background:#0d7a6c;color:#fff}
+@keyframes aipl{0%{box-shadow:0 0 0 0 rgba(229,72,77,.5)}100%{box-shadow:0 0 0 14px rgba(229,72,77,0)}}
+@media(min-width:768px){.ai{align-items:center}.ai-sh{border-radius:22px;height:min(86%,680px)}}
+@media(prefers-reduced-motion:reduce){.ic.mic.on,.am.typ i,.ai-sh{animation:none}}
+.bt b{font-size:clamp(14px,4vw,17px)}
+.bt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style></head><body>
+<div class="ph"><div id="v"></div><div class="made">Made By 💖 Gajendra M. Thakre</div><nav class="nav" id="nav"></nav><div class="toast" id="tt"></div></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const def={contacts:[],tpls:[{n:'Welcome Offer',m:'Hello {name}! 👋\nThanks for connecting with us. Reply YES to know more about our latest offer.',media:'',mt:'',mid:'',btns:[]}],camps:[],dev:[null,null,null],chats:[],set:{dark:0,notif:1,quiet:0},hist:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]};
+let S;try{S=JSON.parse(localStorage.getItem('wmp2'))||structuredClone(def)}catch(e){S=structuredClone(def)}
+function fix(){S.groups=S.groups||[{n:'All Customers'},{n:'New Leads'},{n:'VIP'}];S.auto=S.auto||{on:0,stop:1,rules:[]};S.notif=S.notif||[];S.block=S.block||[];S.log=S.log||[];S.leads=S.leads||[];S.labels=S.labels||['Website','Offer','Referral','Interested'];S.cap=S.cap||{p:'',m:'Hi, I want to know more about your offer',lb:'Website',auto:1};S.chats=S.chats||[];S.cu=S.cu||{};S.rc=S.rc||{};S.logged=S.logged||[];S.set=S.set||{dark:0,notif:1,quiet:0};S.dev=S.dev||[null,null,null];S.camps=S.camps||[];S.tpls=S.tpls||[];S.contacts=S.contacts||[];S.hist=(S.hist&&S.hist.length===5)?S.hist:[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]}
+let asig='';const save=()=>{try{localStorage.setItem('wmp2',JSON.stringify(S))}catch(e){}autoSync()};
+let tm;const toast=t=>{const e=$('#tt');e.textContent=t;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),1900)};
+const key=p=>String(p).replace(/\D/g,'').slice(-10);
+const gc=n=>n==='All Customers'?uniq().length:uniq().filter(c=>c[2]===n).length;
+
+const unread=()=>S.notif.filter(n=>!n.r).length,ok=p=>{const n=String(p).replace(/\D/g,'').length;return n>=10&&n<=13},sendable=()=>uniq().filter(c=>!S.block.includes(key(c[1]))),recips=g=>!g||g==='All Customers'?sendable():sendable().filter(c=>c[2]===g);
+function notify(ic,t,d,go){S.notif.unshift({id:Date.now(),ic,t,d,go,r:0,at:new Date().toTimeString().slice(0,5)});S.notif=S.notif.slice(0,30);save();if(S.set.notif&&!(S.set.quiet&&(h=>h>=22||h<8)(new Date().getHours()))){toast(ic+' '+t);try{if(Notification.permission==='granted')new Notification(t,{body:d})}catch(e){}}}
+
+
+const ST=['New','Contacted','Interested','Negotiation','Won','Lost'],SC={Hot:'🔥',Warm:'🌤',Cold:'❄️'},TODAY=new Date().toLocaleDateString('en-CA');let LF={st:'All',lb:'All'};
+const due=()=>S.leads.filter(l=>l.fu&&l.fu<=TODAY).length;
+function HOME(){const L=S.leads,hot=L.filter(l=>l.sc==='Hot').length,dv=S.dev.filter(Boolean).length,sent=S.hist.reduce((a,h)=>a+h[0],0),dl=S.hist.reduce((a,h)=>a+h[1],0),rate=Math.round(dl/(sent||1)*100),act=S.camps.filter(c=>!['Done','Stopped'].includes(c.st)),sp=S.hist.map((h,i)=>`${i*60},${46-h[0]/MX()*42}`).join(' '),c0=act[0];
+return`<div class='hero'><div class='top'><div class='logo'><svg viewBox='0 0 32 32' width='28' height='28'><path fill='#fff' d='M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.8 2 6.8L3 29l6.6-2c1.9 1.1 4 1.6 6.4 1.6 7.2 0 13-5.7 13-12.8S23.200 3 16 3z'/><path fill='#25d366' d='M21.700 18.600c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.2l-1 1.200c-.2.200-.4.200-.7.100-1.900-.9-3.200-1.700-4.400-3.800-.3-.6.3-.5.9-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.200 1.200-1.200 2.900s1.200 3.400 1.400 3.600c.2.2 2.400 3.700 5.800 5.100 2.100.9 2.900.9 4 .8.6-.1 1.900-.8 2.200-1.500.3-.8.3-1.400.2-1.500-.1-.2-.3-.3-.6-.4z'/></svg></div><div class='bt'><b>WhatsApp Marketing Pro</b><small>Smart Messaging. Bigger Growth.</small></div><button class='hb sq' data-ai='open' aria-label='Open AI Helper'><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.8 4.7L17.5 9.5l-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8z"/><path d="M18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z"/></svg></button><button class='bell' data-go='notif' aria-label='Notifications${unread()?`, ${unread()} unread`:''}'><svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='#fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9'/><path d='M10.3 21a1.9 1.9 0 0 0 3.4 0'/></svg>${unread()?`<u>${unread()>9?'9+':unread()}</u>`:''}</button></div><div class='gr'><small>${(h=>h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening')(new Date().getHours())} 👋</small><h2>Everything You Need, All in One App</h2><span class='net ${navigator.onLine?'on':'off'}'>● ${navigator.onLine?'Online · synced':'Offline · working from device'}</span></div></div>
+<div class='perf'><div class='row'><div><small style='opacity:.75'>Messages sent (last 5 days)</small><div class='big'>${sent.toLocaleString()}</div><span class='up'>Last 5 days</span></div><div class='rg fx' style='--p:${rate}'><b>${rate}%</b><small>Delivered</small></div></div><svg viewBox='0 0 240 50' width='100%' height='46' preserveAspectRatio='none'><defs><linearGradient id='sg' x1='0' x2='0' y1='0' y2='1'><stop offset='0' stop-color='#7df3a8' stop-opacity='.55'/><stop offset='1' stop-color='#7df3a8' stop-opacity='0'/></linearGradient></defs><polygon points='0,50 ${sp} 240,50' fill='url(#sg)'/><polyline points='${sp}' fill='none' stroke='#ffffff' stroke-width='2.5' stroke-linejoin='round'/></svg></div>
+<div class='conn${dv?'':' off'}' data-go='connect'><div class='cl'><b>WhatsApp Connection</b><small>${dv?dv+' of 3 devices connected · '+S.dev.find(Boolean).p:'No device connected yet'}</small></div><span class='dots'>${S.dev.map(d=>`<s class='${d?'on':''}'></s>`).join('')}</span><span class='cb'>${dv?'Manage':'Connect'} ›</span></div>
+<button class='aihelp' data-ai='open'><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.8 4.7L17.5 9.5l-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8z"/><path d="M18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z"/></svg></i><div><b>Need help? Ask the AI helper</b><small>Type or speak in Hinglish or English</small></div></button>
+<div class='main' style='padding-top:18px'><div class='qa'>${[['compose','✉️','Send'],['cedit','🚀','Campaign'],['contacts','⬆️','Import'],['tpls','📄','Template']].map(x=>`<button data-go='${x[0]}' ${x[0]==='cedit'?"data-a='new'":''}><i>${x[1]}</i>${x[2]}</button>`).join('')}</div>
+<div class='kp'>${[['👥',uniq().length,'Contacts'],['🎯',L.length,'Leads'],['🔥',hot,'Hot leads'],['📣',act.length,'Active campaigns']].map(k=>`<div><i>${k[0]}</i><b>${k[1]}</b><small>${k[2]}</small></div>`).join('')}</div>
+${due()?`<div class='card fb' style='margin-top:12px' data-go='fu'>⏰ <b>${due()} follow-up${due()>1?'s':''} due today</b><small>Tap to review and message them</small></div>`:''}
+${c0?`<div class='sec'>Live campaign</div><div class='card' data-go='live' data-a='${S.camps.indexOf(c0)}' style='cursor:pointer'><div class='row'><b>${esc(c0.n)}</b><span class='tag fx a'>${c0.st}</span></div><small style='color:var(--mut)'>Delay ${c0.min}–${c0.max}s · tap to open live processing</small><div class='pb'><span style='width:${PCT(c0)}%'></span></div></div>`:''}
+<div class='sec'>Main Features</div><div class='grid'>${[['compose','✉️','Send Message','#1fa463'],['camps','🚀','Campaigns','#8a3ffc'],['contacts','👥','Contacts','#0f9fb5'],['groups','🏷️','Groups','#2f6fed'],['tpls','📄','Templates','#2e9e6b'],['auto','🤖','Auto Reply','#d9468f'],['inbox','💬','Reply Inbox','#6b5bd6'],['reports','📊','Reports','#f08a1c'],['settings','⚙️','Settings','#4b5b66']].map(x=>`<button class='tl' data-go='${x[0]}'><i>${x[1]}</i>${x[2]}</button>`).join('')}</div>
+<div class='sec'>Lead Management</div><div class='lg'>${[['leads','🎯','Leads',L.length+' total'],['pipe','📈','Pipeline',L.filter(l=>l.st==='Won').length+' won'],['fu','⏰','Follow-ups',due()+' due'],['cap','🔗','Lead Capture','Click-to-chat link']].map(x=>`<button class='lt' data-go='${x[0]}'><i>${x[1]}</i><div>${x[2]}<small>${x[3]}</small></div></button>`).join('')}</div>
+<div class='sec'>Tools &amp; Safety</div><div class='lg'>${[['block','🚫','Blocklist',S.block.length+' blocked'],['history','🕘','History',S.log.length+' campaigns'],['notif','🔔','Notifications',unread()+' unread'],['settings','📡','Offline &amp; Sync',navigator.onLine?'Online':'Offline']].map(x=>`<button class='lt' data-go='${x[0]}'><i>${x[1]}</i><div>${x[2]}<small>${x[3]}</small></div></button>`).join('')}</div></div><button class='fab' data-go='cedit' data-a='new'>＋ New Campaign</button>`}
+function LL(){const q=($('#lq').value||'').toLowerCase();$('#ll').innerHTML=S.leads.map((l,i)=>[l,i]).filter(([l])=>(LF.st==='All'||l.st===LF.st)&&(LF.lb==='All'||l.lb===LF.lb)&&(l.n.toLowerCase().includes(q)||l.p.includes(q))).map(([l,i])=>`<div class="it" data-go="lead" data-a="${i}" style="cursor:pointer"><div class="av">${esc(l.n[0])}</div><div>${esc(l.n)}<small>${esc(l.p)}${l.lb?' · 🏷️ '+esc(l.lb):''}</small></div><span class="tag fx">${SC[l.sc]||''} ${l.st}</span></div>`).join('')||'<p style="color:var(--mut)">No leads match.</p>'}
+const uniq=()=>{const s=new Set();return S.contacts.filter(c=>!s.has(key(c[1]))&&s.add(key(c[1])))};
+let R='home',A=0,media={},tmpImg=null,iv,paused=0;
+const nav=[['home','🏠','Home'],['camps','🚀','Campaigns'],['inbox','💬','Inbox'],['reports','📊','Reports'],['settings','⚙️','More']];
+function go(r,a){R=r;A=a??0;draw();const v=$('#v');if(v)v.scrollTop=0}
+function head(t,back='home'){return`<div class="hd sm"><button class="bk" data-go="${back}" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button><span class="t">${t}</span><button class="hb" data-ai="open" aria-label="Open AI Helper"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.8 4.7L17.5 9.5l-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8z"/><path d="M18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z"/></svg><span>Help</span></button></div>`}
+const V={
+home(){return HOME()},
+homeOld(){const un=S.camps.filter(c=>c.st!=='Done').length,dv=S.dev.filter(Boolean).length;return`<div class="hd" style="padding-bottom:36px"><div class="brand"><div class="logo">💬</div><div><b>WhatsApp Marketing Pro</b><small>Smart Messaging. Bigger Growth.</small></div><span class="vip">PRO</span></div></div>
+<div class="stats"><div class="st"><b>${uniq().length}</b><small>Contacts</small></div><div class="st"><b>${un}</b><small>Campaigns</small></div><div class="st"><b>${dv}/3</b><small>Devices</small></div></div>
+<div class="main"><h3>Main Features</h3><div class="grid">${[['compose','✉️','Send Message','#1fa463'],['camps','🚀','Campaigns','#8a3ffc'],['contacts','👥','Contacts','#0f9fb5'],['groups','🏷️','Groups','#2f6fed'],['tpls','📄','Templates','#2e9e6b'],['auto','🤖','Auto Reply','#d9468f'],['inbox','💬','Reply Inbox','#6b5bd6'],['reports','📊','Reports','#f08a1c'],['settings','⚙️','Settings','#4b5b66']].map(x=>`<button class="tl" data-go="${x[0]}" data-n="${x[1]==='📣'?1:0}" style="background:linear-gradient(145deg,${x[3]},${x[3]}bb)"><i>${x[1]}</i>${x[2]}</button>`).join('')}</div>
+<h3>Lead Management</h3><div class="lg">${[['leads','🎯','Leads',S.leads.length+' total'],['pipe','📈','Pipeline',S.leads.filter(l=>l.st==='Won').length+' won'],['fu','⏰','Follow-ups',due()+' due'],['cap','🔗','Lead Capture','Click-to-chat link']].map(x=>`<button class="lt" data-go="${x[0]}"><i>${x[1]}</i><div>${x[2]}<small>${x[3]}</small></div></button>`).join('')}</div><h3>Connection</h3><div class="card row" data-go="connect" style="cursor:pointer"><div>🟢 ${dv} of 3 device slots used<small style="display:block;color:var(--mut)">Tap to connect via QR or API</small></div><span class="tag fx">Manage</span></div></div>`},
+connect(){return head('Device Connection')+`<div class="main">${API.ok===false?`<div class="card" style="border-color:var(--em2)"><b>One-time setup: start the app</b><small style="display:block;color:var(--mut);margin-top:4px;line-height:1.5">1. Double-click <b>start.bat</b> (Windows) or run <b>./start.sh</b> (Mac/Linux) in the app folder.<br>2. Your browser opens the app automatically at <b>http://localhost:3000</b>.<br>3. Come back to this screen and tap <b>Connect via QR</b>.</small></div>`:''}<p style="color:var(--mut);margin-bottom:10px">Link up to 3 WhatsApp numbers: open WhatsApp → Settings → Linked devices → Link a device, then scan the QR.</p><div id="slots">${slotsHTML()}</div><p style="color:var(--mut);margin-top:12px;font-size:13px">The session is stored on your server, so campaigns keep running even if you close this page.</p></div>`},
+contacts(){const u=uniq(),d=S.contacts.length-u.length;return head('Contacts')+`<div class="main"><input id="q" placeholder="🔍 Search contacts…"><div class="row" style="margin-top:10px"><button class="btn o" style="margin:0" id="pick">⬆ Import file</button><input type="file" id="fi" accept=".csv,.txt" hidden><button class="btn o" style="margin:0" data-act="addc">＋ Add</button></div>
+<label class="l">Paste numbers · name is optional</label><textarea id="paste" style="min-height:96px" placeholder="9876543210
+Rahul, 9876511111
+9876500001, 9876500002"></textarea><small style="display:block;color:var(--mut);margin-top:4px">Numbers can be on separate lines or separated by commas. Without a name, the contact is saved by its number.</small><button class="btn" data-act="paste">Import numbers</button>
+<div class="card" style="margin-top:12px"><div class="ln" style="padding-top:0"><span>Unique</span><b>${u.length}</b></div><div class="ln"><span>Invalid numbers</span><b style="color:${S.contacts.some(c=>!ok(c[1]))?'var(--red)':'var(--em2)'}">${S.contacts.filter(c=>!ok(c[1])).length}</b></div><div class="ln" style="border:0;padding-bottom:0"><span>Duplicates</span><b style="color:${d?'var(--red)':'var(--em2)'}">${d}</b></div><button class="btn g" data-act="dedupe" ${d?'':'disabled style="opacity:.5"'}>Remove ${d} duplicate${d==1?'':'s'}</button><button class="btn o" data-act="rminv">Remove invalid numbers</button></div><div id="cl"></div></div>`},
+tpls(){return head('Templates')+`<div class="main">${S.tpls.map((t,i)=>`<div class="card"><b>${esc(t.n)}</b><small style="display:block;color:var(--mut);white-space:pre-wrap">${esc(t.m.slice(0,90))}${t.m.length>90?'…':''}</small><div class="chips" style="margin-top:6px">${t.media?`<span class="tag">${t.mt}: ${esc(t.media)}</span>`:''}${t.btns.map(b=>`<span class="tag x">${esc(b.t)}</span>`).join('')}</div><div class="row" style="margin-top:8px"><button class="btn o" style="margin:0" data-go="tb" data-a="${i}">Edit</button><button class="btn o" style="margin:0;color:var(--red);border-color:var(--red)" data-act="deltpl" data-i="${i}">Delete</button></div></div>`).join('')}<button class="btn" data-go="tb" data-a="new">＋ Create Template</button></div>`},
+tb(){const n=A==='new',t=n?{n:'',m:'Hello {name}! ',media:'',mt:'',btns:[]}:S.tpls[A];window.T=window.T&&window.Tk===A?window.T:structuredClone(t);window.Tk=A;const T=window.T;
+return head(n?'Create Template':'Edit Template','tpls')+`<div class="main"><label class="l" style="margin-top:0">Template name</label><input id="tn" value="${esc(T.n)}"><label class="l">Message</label><textarea id="tm">${esc(T.m)}</textarea>
+<div class="chips" style="margin-top:6px">${['{name}','{phone}','{company}','{date}'].map(v=>`<button class="chip" data-ins="${v}">${v}</button>`).join('')}</div>
+<label class="l">Attach Image, PDF or Video</label><div class="chips">${[['Image','image/*'],['PDF','application/pdf'],['Video','video/*']].map(m=>`<button class="chip ${T.mt===m[0]?'on':''}" data-media="${m[0]}|${m[1]}">${{Image:'🖼',PDF:'📄',Video:'🎬'}[m[0]]} ${m[0]}</button>`).join('')}</div><input type="file" id="mf" hidden><button class="chip" style="margin-top:8px" data-go="editor">🎨 Create / edit image</button>
+${T.media?`<div class="card" style="margin-top:8px">${T.mt}: <b>${esc(T.media)}</b> <button class="chip" style="float:right" data-act="rmmedia">Remove</button></div>`:''}
+<label class="l">Action buttons (max 3) – URL is optional</label>${T.btns.map((b,i)=>`<div class="card"><div class="row"><input data-bt="${i}" value="${esc(b.t)}" placeholder="Button text"><button class="chip fx" data-act="rmb" data-i="${i}">✕</button></div><div class="chips" style="margin:8px 0">${[['quick','Quick Reply'],['url','Website URL'],['call','Phone Call']].map(k=>`<button class="chip ${b.k===k[0]?'on':''}" data-act="bk" data-i="${i}" data-k="${k[0]}">${k[1]}</button>`).join('')}</div>${b.k!=='quick'?`<input data-bu="${i}" value="${esc(b.u)}" placeholder="${b.k==='url'?'https://example.com (optional)':'+91… (optional)'}">`:''}</div>`).join('')}
+${T.btns.length<3?'<button class="btn o" data-act="addb">＋ Add Button</button>':''}
+<div id="pv" class="card" style="margin-top:12px;display:none"></div><div class="row"><button class="btn o" data-act="prev">Preview</button><button class="btn" data-act="savetpl">Save Template</button></div></div>`},
+compose(){const dv=S.dev.map((d,i)=>d?`<option value="${i}">Device ${i+1} · ${esc(d.p)}</option>`:'').join('');return head('Send Message')+`<div class="main"><label class="l" style="margin-top:0">To</label><select id="cg">${rcOpts()}</select><label class="l">Template</label><select id="ct2">${S.tpls.map((t,i)=>`<option value="${i}">${esc(t.n)}</option>`).join('')||'<option value="">No template - create one first</option>'}</select><label class="l">Send from</label><select id="cdv">${dv||'<option value="">No device connected</option>'}</select><p style="color:var(--mut);font-size:13px;margin-top:8px">Messages go out one by one with a short random gap to protect your number. For big lists use a Campaign with longer delays.</p><button class="btn" data-act="sendnow">Send now</button></div>`},
+camps(){return head('Campaigns')+`<div class="main">${S.camps.map((c,i)=>`<div class="card"><div class="row"><b>${esc(c.n)}</b><span class="tag fx ${c.st==='Done'?'':'a'}">${c.st}</span></div><small style="color:var(--mut)">Delay ${c.min}–${c.max}s · ${c.sch?'Scheduled '+c.at.replace('T',' '):'Start manually'}</small><div class="row" style="margin-top:8px"><button class="btn o" style="margin:0" data-go="cedit" data-a="${i}">✏️ Edit</button><button class="btn" style="margin:0" data-go="live" data-a="${i}">▶ Run</button><button class="btn o" style="margin:0;color:var(--red);border-color:var(--red)" data-act="delc" data-i="${i}">🗑</button></div></div>`).join('')||'<p style="color:var(--mut)">No campaigns yet.</p>'}<button class="btn g" data-go="cedit" data-a="new">＋ New Campaign</button></div>`},
+cedit(){const n=A==='new',c=n?{n:'',tp:0,grp:'All Customers',dev:'',min:10,max:30,sch:0,at:defAt(),pause:1,st:'Draft'}:S.camps[A];const dv=S.dev.map((d,i)=>d?`<option value="${i}" ${String(c.dev)===String(i)?'selected':''}>Device ${i+1} · ${esc(d.p)}</option>`:'').join('');return head(n?'New Campaign':'Edit Campaign','camps')+`<div class="main"><label class="l" style="margin-top:0">Campaign name</label><input id="cn" value="${esc(c.n)}"><label class="l">Contacts group</label><select id="cgp">${S.groups.map(g=>`<option value="${esc(g.n)}" ${g.n===c.grp?'selected':''}>${esc(g.n)} (${gc(g.n)})</option>`).join('')}</select><label class="l">Template</label><select id="ct">${S.tpls.map((t,i)=>`<option value="${i}" ${i==c.tp?'selected':''}>${esc(t.n)}</option>`).join('')}</select><label class="l">Send from</label><select id="cdv"><option value="">Auto (first connected)</option>${dv}</select>
+<div class="card" style="margin-top:12px"><b>Delay between messages (seconds)</b><div class="row" style="margin-top:6px"><div><label class="l" style="margin:0">Min</label><input type="number" id="dmin" min="1" value="${c.min}"></div><div><label class="l" style="margin:0">Max</label><input type="number" id="dmax" min="1" value="${c.max}"></div></div></div>
+<div class="card"><div class="ln" style="padding-top:0"><b>Schedule</b><label class="sw"><input type="checkbox" id="csch" ${c.sch?'checked':''}><span></span></label></div><input type="datetime-local" id="cat" value="${c.at}"><div class="ln" style="border:0"><span>Pause if errors occur</span><label class="sw"><input type="checkbox" id="cp" ${c.pause?'checked':''}><span></span></label></div></div><button class="btn" data-act="savec">Save Campaign</button></div>`},
+live(){const c=A==='q'?{n:LIVE.name||'Quick send'}:(S.camps[A]||{n:'Campaign'});return head('Live Processing','camps')+`<div class="main" style="text-align:center"><b>${esc(c.n)}</b> <span class="tag" id="rs">Starting…</span><div class="ring" id="rg" style="--p:0"><b id="pc">0%</b></div><small id="eta" style="color:var(--mut)">Preparing…</small>
+<div class="four" style="margin-top:14px"><div><b id="s" style="color:var(--em2)">0</b>Sent</div><div><b id="f" style="color:var(--red)">0</b>Failed</div><div><b id="p" style="color:var(--amb)">0</b>Pending</div><div><b id="tt2">0</b>Total</div></div>
+<div class="row"><button class="btn a" id="pb">Pause</button><button class="btn r" id="sb">Stop</button></div></div>`},
+reports(){const sum=i=>S.hist.reduce((a,h)=>a+h[i],0),T=sum(0)||1,pts=k=>S.hist.map((h,i)=>`${20+i*65},${130-h[k]/MX()*105}`).join(' ');return head('Reports & Analytics')+`<div class="main"><div class="four" style="grid-template-columns:repeat(3,1fr)"><div><b>${sum(0)}</b>Sent</div><div><b>${sum(1)}</b>Delivered</div><div><b>${sum(2)}</b>Read</div></div>
+<div class="card" style="margin-top:10px"><svg viewBox="0 0 300 150" width="100%"><g stroke="var(--line)">${[30,70,110].map(y=>`<line x1="10" x2="290" y1="${y}" y2="${y}"/>`).join('')}</g><polyline fill="none" stroke="#0f8f6f" stroke-width="3" points="${pts(0)}"/><polyline fill="none" stroke="#2f6fed" stroke-width="3" points="${pts(2)}"/><polyline fill="none" stroke="#e5484d" stroke-width="3" points="${pts(3)}"/>${[0,1,2,3,4].map(dayLbl).map((d,i)=>`<text x="${20+i*65}" y="146" font-size="10" fill="var(--mut)" text-anchor="middle">${d}</text>`).join('')}</svg><div class="chips"><span class="tag">● Sent</span><span class="tag" style="background:#dbe7ff;color:#2f6fed">● Read</span><span class="tag r">● Failed</span></div></div>
+<div class="card row"><div style="width:90px;height:90px;border-radius:50%;flex:none;background:conic-gradient(#0f8f6f 0 ${Math.round(sum(1)/T*100)}%,#e5484d 0 ${Math.round(sum(1)/T*100)+Math.round(sum(3)/T*100)}%,#f5a524 0)"></div><div><div class="ln" style="padding:2px 0;border:0"><span>Delivered</span><b>${Math.round(sum(1)/T*100)}%</b></div><div class="ln" style="padding:2px 0;border:0"><span>Failed</span><b>${Math.round(sum(3)/T*100)}%</b></div></div></div>
+<button class="btn" data-act="export">⬇ Export Report (CSV)</button></div>`},
+inbox(){return head('Reply Inbox')+`<div class="main">${S.chats.map(c=>`<div class="it" data-go="chat" data-a="${esc(c.p)}" style="cursor:pointer"><div class="av">${esc((c.n||'?')[0])}</div><div>${esc(c.n)}<small>${esc((c.h.at(-1)||['',''])[1])}</small></div>${c.u?'<span class="tag">New</span>':''}</div>`).join('')||`<p style="color:var(--mut);text-align:center;margin-top:30px">💬 No replies yet. Customer messages to your linked number appear here.</p>`}</div>`},
+chat(){const c=S.chats.find(x=>x.p===A)||{n:'Chat',h:[],p:A};if(c.u){c.u=0;S.cu[c.p]=0;api('/read',{p:c.p}).catch(()=>{})}return head(c.n,'inbox')+`<div style="padding:10px 14px 0"><button class="chip" data-act="c2l">➕ Save as lead</button> <button class="chip" data-act="lwa" data-ph="${esc(c.p)}">↗ Open in WhatsApp</button></div><div class="main" style="display:flex;flex-direction:column"><div style="flex:1">${c.h.map(m=>`<div class="bub ${m[0]==='me'?'me':''}">${esc(m[1])}</div>`).join('')}</div><div class="chips" style="margin:8px 0">${['Thanks, we’ll call you','Sending price list','Here is the demo link'].map(q=>`<button class="chip" data-act="qr" data-q="${q}">${q}</button>`).join('')}</div><div class="row chatbar" style="flex-wrap:nowrap"><input id="rt" placeholder="Type a reply…" enterkeyhint="send"><button class="btn fx" style="margin:0;width:auto;padding:12px 18px" data-act="reply">Reply</button></div></div>`},
+editor(){return head('Image Editor','tb')+`<div class="main"><canvas id="cv" width="640" height="400"></canvas><div class="row" style="margin-top:10px"><button class="btn o" style="margin:0" id="ip">📷 Open image</button><input type="file" id="if" accept="image/*" hidden><button class="btn o" style="margin:0" data-act="rot">⟳ Rotate</button><button class="btn o" style="margin:0" data-act="crop">⛶ Crop 1:1</button></div>
+<label class="l">Text</label><input id="et" value="Grow Your Business"><label class="l">Brightness</label><input type="range" id="eb" min="50" max="150" value="100"><label class="l">Filter</label><div class="chips">${['none','grayscale(1)','sepia(.8)','saturate(2)'].map((f,i)=>`<button class="chip" data-f="${f}">${['Original','B&W','Warm','Vivid'][i]}</button>`).join('')}</div><div class="chips" style="margin-top:8px">${['😀','🔥','🎉','⭐','💯'].map(s=>`<button class="chip" data-sticker="${s}">${s}</button>`).join('')}</div><button class="btn" data-act="saveimg">Save to template</button></div>`},
+settings(){const s=S.set;return head('Settings')+`<div class="main"><div class="ln"><span>Server</span><span class="tag ${API.ok?'':'x'}">${API.ok?'Running':API.ok===false?'Not started':'Checking…'}</span></div>${[['notif','Notifications'],['dark','Dark mode'],['quiet','Quiet hours (10pm–8am)']].map(x=>`<div class="ln"><span>${x[1]}</span><label class="sw"><input type="checkbox" data-set="${x[0]}" ${s[x[0]]?'checked':''}><span></span></label></div>`).join('')}<div class="ln"><span>Works offline</span><span class="tag">${navigator.onLine?'Online · synced':'Offline · saved on device'}</span></div><div class="ln" data-go="notif" style="cursor:pointer"><span>Notification centre</span>›</div><div class="ln" data-go="block" style="cursor:pointer"><span>Blocklist</span>›</div><div class="ln" data-go="backup" style="cursor:pointer"><span>Backup &amp; Restore</span>›</div><div class="ln" data-act="clear" style="cursor:pointer"><span style="color:var(--red)">Reset all data</span>›</div><div class="ln" data-act="priv" style="cursor:pointer"><span>Privacy &amp; Security</span>›</div><div class="ln" data-ai="open" style="cursor:pointer"><span>Help &amp; Support</span>›</div></div>`},
+leads(){return head('Leads')+`<div class="main"><input id="lq" placeholder="🔍 Search leads…"><div class="chips" style="margin-top:10px">${['All',...ST].map(s=>`<button class="chip ${LF.st===s?'on':''}" data-act="lf" data-k="st" data-v="${s}">${s}</button>`).join('')}</div><label class="l">Labels</label><div class="chips">${['All',...S.labels].map(s=>`<button class="chip ${LF.lb===s?'on':''}" data-act="lf" data-k="lb" data-v="${esc(s)}">🏷️ ${esc(s)}</button>`).join('')}</div><div class="row" style="margin-top:8px"><input id="lbn" placeholder="New label (e.g. Hot offer)"><button class="btn fx" style="margin:0;width:auto;padding:11px 14px" data-act="addlb">Add</button></div>${LF.lb!=='All'?`<button class="chip" style="margin-top:8px" data-act="dlb">🗑 Delete label “${esc(LF.lb)}”</button>`:''}<div class="row" style="margin:12px 0 4px"><button class="btn g" style="margin:0" data-go="lead" data-a="new">＋ Add Lead</button><button class="btn o" style="margin:0" data-act="l2c">Import from contacts</button></div><div id="ll"></div></div>`},
+lead(){const n=A==='new',l=n?{n:'',p:'',st:'New',lb:S.labels[0]||'',sc:'Warm',nt:'',fu:''}:S.leads[A];const op=(arr,v)=>arr.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');return head(n?'Add Lead':'Lead Details','leads')+`<div class="main"><label class="l" style="margin-top:0">Name</label><input id="ln" value="${esc(l.n)}"><label class="l">WhatsApp number</label><input id="lp" value="${esc(l.p)}" inputmode="tel"><div class="row"><div><label class="l">Stage</label><select id="ls">${op(ST,l.st)}</select></div><div><label class="l">Lead score</label><select id="lsc">${op(['Hot','Warm','Cold'],l.sc)}</select></div></div><label class="l">Label</label><select id="llb"><option value="">None</option>${op(S.labels,l.lb)}</select><label class="l">Follow-up date</label><input type="date" id="lfu" value="${l.fu}"><label class="l">Notes</label><textarea id="lnt">${esc(l.nt)}</textarea><button class="btn" data-act="savel">Save Lead</button>${n?'':`<button class="btn o" data-act="lwa">💬 Message on WhatsApp</button><button class="btn o" style="color:var(--red);border-color:var(--red)" data-act="dell">Delete lead</button>`}</div>`},
+pipe(){const T=S.leads.length||1,w=S.leads.filter(l=>l.st==='Won').length;return head('Pipeline')+`<div class="main"><div class="four" style="grid-template-columns:repeat(3,1fr)"><div><b>${S.leads.length}</b>Leads</div><div><b>${w}</b>Won</div><div><b>${Math.round(w/T*100)}%</b>Conversion</div></div>${ST.map(s=>{const m=S.leads.map((l,i)=>[l,i]).filter(x=>x[0].st===s);return`<div class="card" style="margin-top:10px"><div class="row"><b>${s}</b><span class="tag fx">${m.length}</span></div><div style="height:6px;border-radius:4px;background:var(--line);margin:8px 0"><div style="height:100%;width:${Math.round(m.length/T*100)}%;border-radius:4px;background:linear-gradient(90deg,var(--em2),var(--wa))"></div></div>${m.map(([l,i])=>`<div class="it"><div>${SC[l.sc]} ${esc(l.n)}<small>${esc(l.lb)}</small></div><span class="fx" style="margin-left:auto;display:flex;gap:6px"><button class="chip" data-act="mv" data-i="${i}" data-d="-1">‹</button><button class="chip" data-act="mv" data-i="${i}" data-d="1">›</button></span></div>`).join('')}</div>`}).join('')}</div>`},
+fu(){const L=S.leads.map((l,i)=>[l,i]).filter(x=>x[0].fu).sort((a,b)=>a[0].fu<b[0].fu?-1:1);const row=([l,i])=>`<div class="card"><b>${SC[l.sc]} ${esc(l.n)}</b><small style="display:block;color:var(--mut)">${l.fu<TODAY?'Overdue · ':l.fu===TODAY?'Today · ':''}${l.fu}${l.nt?' · '+esc(l.nt):''}</small><div class="row" style="margin-top:8px"><button class="btn" style="margin:0" data-act="fdone" data-i="${i}">✓ Done</button><button class="btn o" style="margin:0" data-act="fsnz" data-i="${i}">+1 day</button><button class="btn o" style="margin:0" data-act="lwa">💬</button></div></div>`;const a=L.filter(x=>x[0].fu<=TODAY),b=L.filter(x=>x[0].fu>TODAY);return head('Follow-ups')+`<div class="main"><h3 style="margin-top:0">Due today &amp; overdue (${a.length})</h3>${a.map(row).join('')||'<p style="color:var(--mut)">All clear. No follow-ups due.</p>'}<h3>Upcoming (${b.length})</h3>${b.map(row).join('')||'<p style="color:var(--mut)">Nothing scheduled.</p>'}</div>`},
+cap(){const c=S.cap;return head('Lead Capture Link')+`<div class="main"><div class="card"><label class="l" style="margin-top:0">Your WhatsApp number (with country code)</label><input id="cp1" value="${esc(c.p)}" inputmode="tel"><label class="l">Pre-filled message</label><textarea id="cm" style="min-height:70px">${esc(c.m)}</textarea><label class="l">Auto-label new leads as</label><select id="cl1">${S.labels.map(x=>`<option ${x===c.lb?'selected':''}>${esc(x)}</option>`).join('')}</select><div class="ln" style="border:0"><span>Auto-add sender as lead</span><label class="sw"><input type="checkbox" id="ca" ${c.auto?'checked':''}><span></span></label></div></div><div class="card"><b>Your click-to-chat link</b><input id="cu" readonly style="margin-top:8px"><button class="btn" data-act="cpy">Copy link</button></div><p style="color:var(--mut)">Put this link on your website, Instagram bio, Facebook ad or a QR poster. Every customer who taps it opens a chat with your message ready, and becomes a lead.</p></div>`},
+notif(){return head('Notifications')+`<div class='main'><div class='chips' style='margin-bottom:10px'><button class='chip' data-act='nread'>✓ Mark all read</button><button class='chip' data-act='nclear'>🗑 Clear all</button></div>${S.notif.map((n,i)=>`<div class='card nt${n.r?'':' un'}' data-act='nopen' data-i='${i}'><div class='row'><i class='ni'>${n.ic}</i><div><b>${esc(n.t)}</b><small style='display:block'>${esc(n.d)}</small></div><small class='fx'>${esc(n.at)}</small></div></div>`).join('')||`<p style='color:var(--mut);text-align:center;margin-top:30px'>🔔 You are all caught up</p>`}</div>`},
+block(){return head('Blocklist')+`<div class='main'><p style='color:var(--mut)'>Numbers added here never receive a message, even if they are in a group or campaign.</p><textarea id='bn' style='min-height:70px;margin-top:8px' placeholder='Paste numbers to block (one per line or comma separated)'></textarea><button class='btn' data-act='addbl'>Block numbers</button><div style='margin-top:10px'>${S.block.map((b,i)=>`<div class='it'><div class='av'>🚫</div><div>${esc(b)}</div><button class='chip fx' style='margin-left:auto' data-act='rmbl' data-i='${i}'>Unblock</button></div>`).join('')}</div></div>`},
+history(){return head('Message History')+`<div class='main'>${S.log.map(h=>`<div class='card'><b>${esc(h.n)}</b><small style='display:block'>${esc(h.at)}</small><div class='chips' style='margin-top:6px'><span class='tag'>✓ ${h.s} sent</span><span class='tag r'>${h.f} failed</span></div></div>`).join('')||`<p style='color:var(--mut);text-align:center;margin-top:30px'>No campaigns run yet. Completed campaigns appear here.</p>`}</div>`},
+groups(){return head('Contact Groups')+`<div class="main"><div class="row"><input id="gn" placeholder="New group name"><button class="btn fx" style="margin:0;width:auto;padding:12px 16px" data-act="addg">Add</button></div><h3>Your groups</h3>${S.groups.map((g,i)=>`<div class="it"><div class="av">${esc(g.n[0])}</div><div>${esc(g.n)}<small>${gc(g.n)} contacts</small></div>${i?`<button class="chip fx" data-act="delg" data-i="${i}">✕</button>`:'<span class="tag">Default</span>'}</div>`).join('')}<h3>Assign contacts to a group</h3>${uniq().map(c=>`<div class="it"><div>${esc(c[0])}<small>${esc(c[1])}</small></div><select data-cg="${key(c[1])}" style="width:auto;margin-left:auto">${['—',...S.groups.slice(1).map(g=>g.n)].map(n=>`<option ${c[2]===n?'selected':''}>${esc(n)}</option>`).join('')}</select></div>`).join('')}</div>`},
+auto(){const a=S.auto;return head('Auto Reply')+`<div class="main"><div class="card"><div class="ln" style="padding-top:0"><b>Auto reply enabled</b><label class="sw"><input type="checkbox" data-ar="on" ${a.on?'checked':''}><span></span></label></div><div class="ln" style="border:0;padding-bottom:0"><span>Opt-out contact on “STOP”</span><label class="sw"><input type="checkbox" data-ar="stop" ${a.stop?'checked':''}><span></span></label></div></div><h3>Keyword rules</h3>${a.rules.map((r,i)=>`<div class="card"><div class="row"><div><b>“${esc(r.k)}”</b><small style="display:block;color:var(--mut)">${esc(r.r)}</small></div><label class="sw fx"><input type="checkbox" data-rule="${i}" ${r.on?'checked':''}><span></span></label><button class="chip fx" data-act="delr" data-i="${i}">✕</button></div></div>`).join('')}<div class="card"><label class="l" style="margin-top:0">If message contains</label><input id="rk" placeholder="price"><label class="l">Reply with</label><textarea id="rr" style="min-height:60px" placeholder="Our plans start at ₹999…"></textarea><button class="btn" data-act="addr">Add rule</button></div></div>`},
+backup(){return head('Backup & Restore','settings')+`<div class="main" style="text-align:center"><div style="font-size:64px">☁️</div><b>Backup your data</b><p style="color:var(--mut)">Contacts, templates, campaigns and settings</p><textarea id="bk" style="min-height:90px;margin-top:10px" placeholder="Backup text appears here. Paste it here to restore."></textarea><button class="btn" data-act="bkup">Backup Now</button><button class="btn o" data-act="restore">Restore from Backup</button></div>`}};
+function draw(){clearInterval(iv);$('#v').innerHTML=(V[R]||V.home)();const cur=({cedit:'camps',live:'camps',chat:'inbox',backup:'settings',block:'settings'})[R]||(nav.some(n=>n[0]===R)?R:'home');$('#nav').innerHTML=nav.map(n=>`<button class="${n[0]===cur?'on':''}" data-go="${n[0]}"${n[0]===cur?' aria-current="page"':''}><i>${n[1]}</i>${n[2]}</button>`).join('');document.documentElement.dataset.theme=S.set.dark?'dark':'light';post()}
+function post(){
+ if(R==='contacts'){const l=()=>{const q=($('#q').value||'').toLowerCase();$('#cl').innerHTML=uniq().filter(c=>c[0].toLowerCase().includes(q)||c[1].includes(q)).slice(0,100).map(c=>`<div class="it"><div class="av">${esc(c[0][0]||'?')}</div><div>${esc(c[0])}<small>${esc(c[1])}</small></div><button class="chip fx" data-act="delct" data-k="${key(c[1])}" aria-label="Delete contact">✕</button></div>`).join('')};$('#q').oninput=l;l();$('#pick').onclick=()=>$('#fi').click();$('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{imp(r.result);};r.readAsText(f)}} 
+ if(R==='live')liveInit();if(R==='editor')ed();
+ 
+ if(R==='leads'){$('#lq').oninput=LL;LL()}
+ if(R==='cap'){const u=()=>{S.cap={p:$('#cp1').value,m:$('#cm').value,lb:$('#cl1').value,auto:$('#ca').checked?1:0};save();$('#cu').value=S.cap.p.replace(/\D/g,'')?'https://wa.me/'+waNum(S.cap.p)+'?text='+encodeURIComponent(S.cap.m):'Enter your WhatsApp number above'};['#cp1','#cm'].forEach(s=>$(s).oninput=u);$('#cl1').onchange=u;$('#ca').onchange=u;u()}
+}
+function imp(txt){let n=0;txt.split(/\r?\n/).forEach(l=>{const segs=l.split(/[,;\t|]/).map(s=>s.trim()).filter(Boolean),nums=[];let nm='';segs.forEach(s=>{if(/[A-Za-z\u0900-\u097F]/.test(s))nm=nm||s.replace(/[\d+()\-]/g,'').trim();const dg=s.replace(/[A-Za-z\u0900-\u097F]/g,'').trim();if(!/\d/.test(dg))return;const tk=dg.split(/\s+/);if(tk.length>1&&tk.every(t=>t.replace(/\D/g,'').length>=10))nums.push(...tk);else nums.push(dg)});nums.forEach(x=>{const d=x.replace(/[^\d+]/g,'');if(d.replace(/\D/g,'').length<8)return;S.contacts.push([nums.length===1&&nm?nm:'Contact '+d.slice(-4),d]);n++})});save();toast(n+' numbers imported');draw()}
+function ed(){const cv=$('#cv'),x=cv.getContext('2d');let img=null,rot=0,fl='none',st=[],sq=0;window.paint=()=>{x.save();x.clearRect(0,0,640,400);x.filter=`brightness(${$('#eb').value}%) ${fl==='none'?'':fl}`;const g=x.createLinearGradient(0,0,640,400);g.addColorStop(0,'#064e3b');g.addColorStop(1,'#25d366');x.fillStyle=g;x.fillRect(0,0,640,400);if(img){x.translate(320,200);x.rotate(rot*Math.PI/2);const w=rot%2?400:640,h=rot%2?640:400;let sw=img.width,sh=img.height,sx=0,sy=0;if(sq){const m=Math.min(sw,sh);sx=(sw-m)/2;sy=(sh-m)/2;sw=sh=m}const r=Math.min(w/sw,h/sh);x.drawImage(img,sx,sy,sw,sh,-sw*r/2,-sh*r/2,sw*r,sh*r)}x.restore();x.fillStyle='#fff';x.shadowColor='#000a';x.shadowBlur=8;x.font='800 40px Segoe UI,sans-serif';x.textAlign='center';x.fillText($('#et').value,320,370);st.forEach(s=>{x.font='54px serif';x.fillText(s[0],s[1],s[2])});x.shadowBlur=0};
+ $('#et').oninput=$('#eb').oninput=()=>paint();$('#ip').onclick=()=>$('#if').click();$('#if').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{img=i;sq=0;rot=0;paint()};i.src=URL.createObjectURL(f)};
+ $$('[data-f]').forEach(b=>b.onclick=()=>{fl=b.dataset.f;paint()});$$('[data-sticker]').forEach(b=>b.onclick=()=>{st.push([b.dataset.sticker,80+Math.random()*480,90+Math.random()*180]);paint()});
+ window.edAct=a=>{if(a==='rot'){rot=(rot+1)%4;paint()}if(a==='crop'){sq=1;paint();toast('Cropped to square')}if(a==='saveimg'){cv.toBlob(async b=>{try{const r=await api('/upload?name=edited-image.jpg&type=image%2Fjpeg',null,b);if(window.T){T.media='edited-image.jpg';T.mt='Image';T.mid=r.id}toast('Image attached to template');go('tb',window.Tk)}catch(e){toast('Start the app first (start.bat / start.sh) to attach files')}},'image/jpeg',.85)}};paint()}
+function cur(){return window.T}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-act],[data-ins],[data-media],[data-q]');if(!t)return;const d=t.dataset;
+ if(d.go){if(d.go==='editor')syncT();if(d.go==='tb'&&R==='editor'){go('tb',window.Tk);return}if(d.go==='tb'||d.go==='tpls')window.T=null;go(d.go,d.a);return}
+ if(d.ins){const m=$('#tm');m.value+=d.ins;return}
+ if(d.media){const [k,a]=d.media.split('|'),f=$('#mf');f.accept=a;f.onchange=async()=>{const file=f.files[0];if(!file)return;if(file.size>16*1024*1024)return toast('File too large (max 16 MB)');syncT();try{const r=await api('/upload?name='+encodeURIComponent(file.name)+'&type='+encodeURIComponent(file.type),null,file);T.media=file.name;T.mt=k;T.mid=r.id;draw()}catch(e){toast('Start the app first (start.bat / start.sh) to attach files')}};f.click();return}
+ if(d.q){sendReply(d.q);return}
+ const a=d.act,i=+d.i;
+ if(['rot','crop','saveimg'].includes(a))return edAct(a);
+ if(a==='dconnect'){api('/connect',{slot:i}).then(poll).catch(()=>toast('Start the app first: double-click start.bat / start.sh'))}
+ else if(a==='dcancel'){api('/cancel',{slot:i}).then(poll).catch(()=>{})}
+ else if(a==='unlink'){if(confirm('Disconnect this WhatsApp device?'))api('/logout',{slot:i}).then(()=>{toast('Device disconnected');return poll()}).catch(()=>toast('Start the app first: double-click start.bat / start.sh'))}
+ else if(a==='dedupe'){const n=S.contacts.length-uniq().length;S.contacts=uniq();save();toast(n+' duplicates removed');draw()}
+ else if(a==='addc'){$('#paste').focus();toast('Type or paste numbers below. Name is optional')}
+ else if(a==='paste'){imp($('#paste').value)}
+ else if(a==='deltpl'){S.tpls.splice(i,1);S.camps.forEach(c=>{if(c.tp===i)c.tp=0;else if(c.tp>i)c.tp--});save();draw()}
+ else if(a==='rmmedia'){syncT();T.media='';T.mt='';T.mid='';draw()}
+ else if(a==='addb'){syncT();T.btns.push({t:'New button',k:'quick',u:''});draw()}
+ else if(a==='rmb'){syncT();T.btns.splice(i,1);draw()}
+ else if(a==='bk'){syncT();T.btns[i].k=d.k;draw()}
+ else if(a==='prev'){syncT();const p=$('#pv');p.style.display='block';p.innerHTML=(T.media?`<div class="tag" style="margin-bottom:6px">${T.mt}: ${esc(T.media)}</div><br>`:'')+esc(T.m).replace(/\{name\}/gi,'Rahul').replace(/\{phone\}/gi,'9876543210').replace(/\{company\}/gi,'Your Company').replace(/\{date\}/gi,new Date().toLocaleDateString('en-GB')).replace(/\n/g,'<br>')+T.btns.map(b=>`<div style="text-align:center;margin-top:6px;padding:8px;border-radius:9px;background:var(--bg);color:var(--em2);font-weight:700">${esc(b.t)}</div>`).join('')}
+ else if(a==='savetpl'){syncT();if(!T.n.trim())return toast('Enter template name');if(Tk==='new')S.tpls.push(T);else S.tpls[Tk]=T;save();window.T=null;toast('Template saved');go('tpls')}
+ else if(a==='sendnow'){sendNow()}
+ else if(a==='savec'){saveCamp()}
+ else if(a==='delc'){const c=S.camps[i];if(c&&c.rid&&['Scheduled','Running','Paused'].includes(c.st))api('/campaign/ctl',{id:c.rid,op:'stop'}).catch(()=>{});S.camps.splice(i,1);save();draw()}
+ else if(a==='reply'){const v=$('#rt').value.trim();if(!v)return;sendReply(v)}
+ else if(a==='export'){exportCSV()}
+ else if(a==='bkup'){$('#bk').value=JSON.stringify(S);$('#bk').select();toast('Backup created – copy this text')}
+ else if(a==='restore'){try{const o=JSON.parse($('#bk').value);if(!o.contacts)throw 0;S=o;fix();rollHist();save();toast('Restore completed');go('home')}catch(x){toast('Paste a valid backup first')}}
+ else if(a==='addg'){const v=$('#gn').value.trim();if(!v)return toast('Enter group name');S.groups.push({n:v});save();draw()}
+ else if(a==='delg'){const n=S.groups[i].n;S.contacts.forEach(c=>{if(c[2]===n)c[2]=undefined});S.groups.splice(i,1);save();draw()}
+ else if(a==='addr'){const k=$('#rk').value.trim(),r=$('#rr').value.trim();if(!k||!r)return toast('Fill keyword and reply');S.auto.rules.push({k,r,on:1});save();draw()}
+ else if(a==='delr'){S.auto.rules.splice(i,1);save();draw()}
+ else if(a==='nopen'){const n=S.notif[i];n.r=1;save();go(n.go||'home')}
+ else if(a==='nread'){S.notif.forEach(n=>n.r=1);save();draw()}
+ else if(a==='nclear'){S.notif=[];save();draw()}
+ else if(a==='addbl'){const v=$('#bn').value.split(/[\s,;]+/).map(key).filter(x=>x.length>=8);v.forEach(x=>{if(!S.block.includes(x))S.block.push(x)});save();toast(v.length+' numbers blocked');draw()}
+ else if(a==='rmbl'){S.block.splice(i,1);save();draw()}
+ else if(a==='rminv'){const n=S.contacts.filter(c=>!ok(c[1])).length;S.contacts=S.contacts.filter(c=>ok(c[1]));save();toast(n+' invalid numbers removed');draw()}
+ else if(a==='lf'){LF[d.k]=d.v;draw()}
+ else if(a==='addlb'){const v=$('#lbn').value.trim();if(!v)return toast('Enter label name');if(!S.labels.includes(v))S.labels.push(v);save();draw()}
+ else if(a==='dlb'){S.leads.forEach(l=>{if(l.lb===LF.lb)l.lb=''});S.labels=S.labels.filter(x=>x!==LF.lb);LF.lb='All';save();draw()}
+ else if(a==='l2c'){let n=0;uniq().forEach(c=>{if(!S.leads.some(l=>key(l.p)===key(c[1]))){S.leads.push({n:c[0],p:c[1],st:'New',lb:c[2]||'',sc:'Warm',nt:'',fu:''});n++}});save();toast(n+' leads added from contacts');draw()}
+ else if(a==='savel'){const l={n:$('#ln').value.trim(),p:$('#lp').value.trim(),st:$('#ls').value,sc:$('#lsc').value,lb:$('#llb').value,fu:$('#lfu').value,nt:$('#lnt').value};if(!l.n)return toast('Enter lead name');if(A==='new')S.leads.push(l);else S.leads[A]=l;save();toast('Lead saved');go('leads')}
+ else if(a==='dell'){S.leads.splice(A,1);save();toast('Lead deleted');go('leads')}
+ else if(a==='lwa'){const ph=d.ph||(S.leads[isNaN(i)?A:i]||{}).p;if(!ph)return toast('No phone number saved');window.open('https://wa.me/'+waNum(ph),'_blank','noopener')}
+ else if(a==='delct'){S.contacts=S.contacts.filter(c=>key(c[1])!==d.k);save();draw()}
+ else if(a==='priv'){toast('Data stays in your browser and on your own server')}
+ else if(a==='mv'){const l=S.leads[i];l.st=ST[Math.min(5,Math.max(0,ST.indexOf(l.st)+ +d.d))];save();draw()}
+ else if(a==='fdone'){S.leads[i].fu='';save();toast('Follow-up done');draw()}
+ else if(a==='fsnz'){const l=S.leads[i],x=new Date(l.fu);x.setUTCDate(x.getUTCDate()+1);l.fu=x.toISOString().slice(0,10);save();draw()}
+ else if(a==='c2l'){const c=S.chats.find(x=>x.p===A);if(!c)return;if(S.leads.some(l=>key(l.p)===key(c.p)))return toast('Already in Leads');S.leads.push({n:c.n,p:c.p,st:'New',lb:S.labels[0]||'',sc:'Warm',nt:'From inbox',fu:''});save();toast('Saved as lead')}
+ else if(a==='cpy'){const u=$('#cu');try{navigator.clipboard.writeText(u.value).then(()=>toast('Link copied'),()=>{u.select();toast('Link selected, copy it')})}catch(x){u.select();toast('Link selected, copy it')}}
+ else if(a==='clear'){if(!confirm('Delete all contacts, leads, campaigns and settings on this device?'))return;S=structuredClone(def);fix();save();toast('Data reset');draw()}});
+function syncT(){if(!window.T||R!=='tb')return;T.n=$('#tn').value;T.m=$('#tm').value;$$('[data-bt]').forEach(x=>T.btns[+x.dataset.bt].t=x.value);$$('[data-bu]').forEach(x=>T.btns[+x.dataset.bu].u=x.value)}
+document.addEventListener('change',e=>{const D=e.target.dataset;if(D.ar){S.auto[D.ar]=e.target.checked?1:0;save();return}if(D.rule){S.auto.rules[+D.rule].on=e.target.checked?1:0;save();return}if(D.cg){S.contacts.forEach(c=>{if(key(c[1])===D.cg)c[2]=e.target.value==='—'?undefined:e.target.value});save();toast('Group updated');return}const s=e.target.dataset.set;if(s){S.set[s]=e.target.checked?1:0;save();if(s==='notif'&&e.target.checked){try{Notification.requestPermission()}catch(x){}}draw()}});
+addEventListener('offline',()=>{notify('📡','You are offline','Messages will queue and resume automatically when internet returns','home');if(R==='home')draw()});
+addEventListener('online',()=>{notify('🌐','Back online','Pending messages are syncing now','home');if(R==='home')draw()});
+/* ================= Backend connection ================= */
+const API={ok:null,tok:(()=>{try{return localStorage.getItem('wmp_tok')||''}catch(e){return ''}})()};
+let SV=[],RUNS=[],SRV={minDelay:3},LIVE={},pv,lastSig='';
+async function api(path,body,raw){
+ const h={'x-token':API.tok};if(raw)h['Content-Type']=raw.type||'application/octet-stream';else if(body)h['Content-Type']='application/json';
+ let r;try{r=await fetch('api'+path,{method:body||raw?'POST':'GET',headers:h,body:raw||(body?JSON.stringify(body):undefined)})}catch(e){API.ok=false;throw new Error('Start the app first: double-click start.bat / start.sh')}
+ if(r.status===401){const t=prompt('Enter the app password');if(t){API.tok=t;try{localStorage.setItem('wmp_tok',t)}catch(e){}return api(path,body,raw)}API.ok=false;throw new Error('Password required')}
+ let j;try{j=await r.json()}catch(e){API.ok=false;throw new Error('Start the app first: double-click start.bat / start.sh')}
+ API.ok=true;if(!r.ok)throw new Error(j.error||'Request failed');return j}
+function autoSync(){const p={on:S.auto.on,stop:S.auto.stop,rules:S.auto.rules,block:S.block},x=JSON.stringify(p);if(x===asig)return;asig=x;api('/auto',p).catch(()=>{asig=''})}
+const waNum=p=>{let d=String(p).replace(/\D/g,'');if(d.length===10)d='91'+d;return d};
+const MX=()=>Math.max(1,...S.hist.map(h=>Math.max(...h)));
+const dayLbl=i=>new Date(Date.now()-(4-i)*864e5).toLocaleDateString('en',{weekday:'short'});
+const defAt=()=>{const d=new Date(Date.now()+864e5),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T10:00`};
+const PCT=c=>{const r=c&&RUNS.find(x=>x.id===c.rid);return r?Math.round((r.sent+r.failed+(r.skipped||0))/Math.max(1,r.total)*100):0};
+function rollHist(){const d=Math.round((new Date(TODAY)-new Date(S.hd||TODAY))/864e5);for(let i=0;i<Math.min(5,Math.max(0,d));i++){S.hist.shift();S.hist.push([0,0,0,0])}S.hd=TODAY;save()}
+function rcOpts(){const b=sendable();return `<option value="all">All contacts (${b.length})</option>`+S.groups.slice(1).map(g=>`<option value="g:${esc(g.n)}">Group: ${esc(g.n)} (${gc(g.n)})</option>`).join('')+b.map(c=>`<option value="c:${key(c[1])}">${esc(c[0])} · ${esc(c[1])}</option>`).join('')}
+function slotsHTML(){return [0,1,2].map(i=>{const v=SV[i]||{status:'idle'};let body,act;
+ if(v.status==='connected'){body=esc(v.phone||'')+' · Connected';act=`<span class="tag">Active</span><button class="chip fx" data-act="unlink" data-i="${i}">Disconnect</button>`}
+ else if(v.status==='qr'&&v.qr)return `<div class="card"><b>Device ${i+1}</b><p style="text-align:center;margin:8px 0"><img src="${v.qr}" width="240" height="240" alt="WhatsApp QR code" style="max-width:100%;height:auto;background:#fff;border-radius:12px;padding:6px"></p><p style="text-align:center;color:var(--mut)">Scan with WhatsApp → Linked devices. The QR refreshes automatically.</p><button class="btn o" data-act="dcancel" data-i="${i}">Cancel</button></div>`;
+ else if(v.status==='error')return `<div class="card" style="border-color:var(--red)"><b>Device ${i+1}: could not connect</b><small style="display:block;color:var(--mut);margin:4px 0 8px">${esc(v.err||'Unknown error')}</small><button class="btn" data-act="dconnect" data-i="${i}">Try again</button></div>`;
+ else if(v.status==='connecting'||v.status==='qr'){body='Connecting…';act=`<button class="chip fx" data-act="dcancel" data-i="${i}">Cancel</button>`}
+ else{body='Not connected';act=`<button class="chip fx" data-act="dconnect" data-i="${i}" ${API.ok?'':'disabled'}>Connect via QR</button>`}
+ return `<div class="it"><div class="av">${i+1}</div><div>Device ${i+1}<small>${body}</small></div>${act}</div>`}).join('')}
+function srvBanner(){let b=$('#sb');if(!b){document.querySelector('.ph').insertAdjacentHTML('beforeend','<div id="sb" hidden style="position:absolute;top:0;left:0;right:0;z-index:30;background:#b42318;color:#fff;text-align:center;font-size:12px;font-weight:600;padding:calc(3px + env(safe-area-inset-top,0px)) 8px 3px">Server not reachable. Sending and QR linking are disabled</div>');b=$('#sb')}b.hidden=true}
+async function poll(){
+ let j;try{j=await api('/state')}catch(e){if(S.dev.some(Boolean)){S.dev=[null,null,null]}srvBanner();if(R==='connect'&&$('#slots'))$('#slots').innerHTML=slotsHTML();return}
+ SV=j.devices;RUNS=j.runs;SRV=j.srv;S.dev=[0,1,2].map(i=>SV[i]&&SV[i].status==='connected'?{p:SV[i].phone,m:'QR'}:null);
+ sync(j);save();srvBanner();
+ if(R==='connect'&&$('#slots'))$('#slots').innerHTML=slotsHTML();
+ const sig=JSON.stringify([S.dev,unread(),S.chats.map(c=>[c.p,c.u,c.h.length]),RUNS.map(r=>[r.id,r.status,r.sent,r.failed])]);
+ if(sig!==lastSig){lastSig=sig;if(['home','inbox','camps'].includes(R)||(R==='chat'&&!($('#rt')&&$('#rt').value)))draw()}}
+function sync(j){
+ (j.optout||[]).forEach(k=>{if(!S.block.includes(k)){S.block.push(k);notify('🚫','Opt-out received','A contact replied STOP and was blocked','block')}});
+ S.chats=j.chats.map(c=>({p:c.p,n:c.n||('+'+c.p),u:c.u,h:c.h.map(m=>[m[0],m[1]])}));
+ S.chats.forEach(c=>{const pr=S.cu[c.p]||0;if(c.u>pr){const l=c.h.at(-1);notify('💬','New reply from '+c.n,l?l[1]:'','inbox');if(S.cap.auto&&!S.leads.some(l=>key(l.p)===key(c.p)))S.leads.push({n:c.n,p:c.p,st:'New',lb:S.cap.lb||'',sc:'Warm',nt:'Started a chat with you',fu:''})}S.cu[c.p]=c.u});
+ const MAP={scheduled:'Scheduled',running:'Running',paused:'Paused',done:'Done',stopped:'Stopped'};
+ j.runs.forEach(r=>{const cp=S.camps.find(c=>c.rid===r.id);if(cp)cp.st=MAP[r.status]||cp.st;
+  const o=S.rc[r.id]||{s:0,f:0,d:0,r:0},h=S.hist[4];h[0]+=r.sent-o.s;h[1]+=r.delivered-o.d;h[2]+=r.read-o.r;h[3]+=r.failed-o.f;S.rc[r.id]={s:r.sent,f:r.failed,d:r.delivered,r:r.read};
+  if((r.status==='done'||r.status==='stopped')&&!S.logged.includes(r.id)){S.logged.push(r.id);if(S.logged.length>100)S.logged.shift();S.log.unshift({n:r.name,s:r.sent,f:r.failed,at:new Date(r.finished||Date.now()).toLocaleString()});notify(r.status==='done'?'✅':'⏹','Campaign '+(r.status==='done'?'completed':'stopped'),r.name+' · '+r.sent+' sent, '+r.failed+' failed','history')}});
+ if(!S.fuN||S.fuN!==TODAY){if(due()){S.fuN=TODAY;notify('⏰',due()+' follow-up'+(due()>1?'s':'')+' due today','Open Follow-ups to message them','fu')}}}
+async function startCamp(c,sch){
+ const t=S.tpls[c.tp];if(!t)throw new Error('Template missing. Pick a template');const items=recips(c.grp);if(!items.length)throw new Error('No contacts to send to (group empty or all blocked)');
+ const dv=(c.dev!==undefined&&c.dev!=='')?+c.dev:S.dev.findIndex(Boolean);if(dv<0||!S.dev[dv])throw new Error('Connect a WhatsApp device first');
+ return api('/campaign',{name:c.n,slot:dv,items:items.map(x=>({n:/^Contact \d{4}$/.test(x[0])?'':x[0],p:x[1]})),text:t.m,mid:t.mid||'',btns:t.btns,min:c.min,max:c.max,pause:c.pause,at:sch&&c.sch&&c.at?new Date(c.at).toISOString():''})}
+async function saveCamp(){
+ const c={n:$('#cn').value.trim()||'Untitled',tp:+$('#ct').value||0,grp:$('#cgp').value,dev:$('#cdv').value,min:Math.max(1,+$('#dmin').value||10),max:Math.max(1,+$('#dmax').value||30),sch:$('#csch').checked?1:0,at:$('#cat').value,pause:$('#cp').checked?1:0,st:'Draft'};
+ if(c.max<c.min)return toast('Max delay must be ≥ min delay');
+ if(c.sch&&(!c.at||new Date(c.at)<=new Date()))return toast('Pick a future date and time for the schedule');
+ const old=A==='new'?null:S.camps[A];
+ if(old&&old.rid&&old.st==='Scheduled'){try{await api('/campaign/ctl',{id:old.rid,op:'stop'})}catch(e){}}
+ if(c.sch){try{const r=await startCamp(c,1);c.rid=r.id;c.st='Scheduled'}catch(e){return toast(e.message)}}
+ else if(old){c.rid=old.rid;c.st=old.st==='Scheduled'?'Draft':old.st}
+ if(A==='new')S.camps.push(c);else S.camps[A]=c;save();notify('📣','Campaign saved',c.n+(c.sch?' · scheduled '+c.at.replace('T',' '):''),'camps');go('camps')}
+async function sendNow(){
+ const v=$('#cg').value,ti=$('#ct2').value,dv=$('#cdv').value;if(ti==='')return toast('Create a template first');if(dv==='')return toast('Connect a WhatsApp device first');
+ const b=sendable(),list=v==='all'?b:v.startsWith('g:')?b.filter(c=>c[2]===v.slice(2)):b.filter(c=>key(c[1])===v.slice(2));
+ if(!list.length)return toast('No contacts to send to');if(list.length>20&&!confirm('Send to '+list.length+' contacts now? For big lists a Campaign with longer delays is safer.'))return;
+ const t=S.tpls[+ti];try{const r=await api('/campaign',{name:'Quick send',slot:+dv,items:list.map(x=>({n:/^Contact \d{4}$/.test(x[0])?'':x[0],p:x[1]})),text:t.m,mid:t.mid||'',btns:t.btns,min:4,max:8,pause:1,at:''});LIVE={rid:r.id,name:'Quick send'};go('live','q')}catch(e){toast(e.message)}}
+async function sendReply(txt){const c=S.chats.find(x=>x.p===A);if(!c)return;try{await api('/reply',{p:c.p,text:txt});c.h.push(['me',txt]);draw();poll()}catch(e){toast(e.message)}}
+function exportCSV(){const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const rows=[['Campaign','Finished','Sent','Failed'],...S.log.map(h=>[h.n,h.at,h.s,h.f]),[],['Day','Sent','Delivered','Read','Failed'],...S.hist.map((h,i)=>[dayLbl(i),...h])];
+ const blob=new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='report-'+TODAY+'.csv';document.body.appendChild(a);a.click();a.remove();toast('Report downloaded')}
+async function liveInit(){
+ const c=A==='q'?null:S.camps[A];let rid=A==='q'?LIVE.rid:(c&&c.rid);
+ try{await poll();const r0=rid&&RUNS.find(r=>r.id===rid);
+  if(c&&(!r0||['done','stopped'].includes(r0.status))){const r=await startCamp(c,0);rid=r.id;c.rid=rid;c.st='Running';save()}
+  else if(c&&r0&&r0.status==='scheduled')await api('/campaign/ctl',{id:rid,op:'now'})}
+ catch(e){toast(e.message);const x=$('#rs');if(x)x.textContent='Not started';const y=$('#eta');if(y)y.textContent=e.message;return}
+ LIVE.rid=rid;
+ const ctl=op=>()=>api('/campaign/ctl',{id:LIVE.rid,op}).then(tick).catch(e=>toast(e.message));
+ $('#pb').onclick=()=>{const r=RUNS.find(x=>x.id===LIVE.rid);ctl(r&&r.status==='paused'?'resume':'pause')()};$('#sb').onclick=()=>{if(confirm('Stop this campaign?'))ctl('stop')()};
+ await tick();iv=setInterval(tick,1000)}
+async function tick(){
+ if(R!=='live')return;try{await poll()}catch(e){}const r=RUNS.find(x=>x.id===LIVE.rid);if(!r||!$('#rg'))return;
+ const dn=r.sent+r.failed+(r.skipped||0),p=Math.round(dn/Math.max(1,r.total)*100);
+ $('#rg').style.setProperty('--p',p);$('#pc').textContent=p+'%';$('#s').textContent=r.sent;$('#f').textContent=r.failed;$('#p').textContent=['done','stopped'].includes(r.status)?0:Math.max(0,r.total-dn);$('#tt2').textContent=r.total;
+ $('#rs').textContent={running:'Running',paused:'Paused',done:'Done',stopped:'Stopped',scheduled:'Scheduled'}[r.status]||r.status;
+ $('#eta').textContent=r.note||({done:'Completed',stopped:'Stopped',paused:'Paused',scheduled:'Scheduled for '+new Date(r.at).toLocaleString()}[r.status])||'Sending… '+dn+' of '+r.total+' · read '+r.read;
+ $('#pb').textContent=r.status==='paused'?'Resume':'Pause';$('#pb').disabled=$('#sb').disabled=['done','stopped'].includes(r.status)}
+function boot(){fix();rollHist();srvBanner();draw();poll();pv=setInterval(poll,3000)}
+boot();
+</script>
+<script>
+(()=>{
+/* AI Helper: works offline (built-in knowledge base). To use a real AI model later,
+   set AI_ENDPOINT to your own server URL that accepts {q,screen,lang} and returns {reply}. */
+const AI_ENDPOINT='';
+const AI={msgs:[],lang:'auto',speak:0,rec:null,voice:0,typing:0,booted:0};
+const ico={
+ spark:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3l1.8 4.7L17.5 9.5l-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8z"/><path d="M18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ send:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>',
+ spk:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+ x:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+};
+const $q=s=>document.querySelector(s);
+document.querySelector('.ph').insertAdjacentHTML('beforeend',`<div class="ai" id="ai" hidden><div class="ai-bd" data-ai="close"></div><section class="ai-sh" role="dialog" aria-modal="true" aria-label="AI Helper"><header class="ai-h"><span class="ai-lg">${ico.spark}</span><div class="ai-t"><b>AI Helper</b><small>Ask in Hinglish or English</small></div><button class="ai-ib" data-ai="lang" id="ai-lang" aria-label="Reply language">Auto</button><button class="ai-ib" data-ai="speak" id="ai-spk" aria-pressed="false" aria-label="Read answers aloud">${ico.spk}</button><button class="ai-ib" data-ai="close" aria-label="Close helper">${ico.x}</button></header><div class="ai-m" id="aim" role="log" aria-live="polite"></div><div class="ai-c" id="aic"></div><div class="ai-f"><button class="ic mic" id="aimic" data-ai="mic" aria-label="Speak your question" aria-pressed="false">${ico.mic}</button><input id="aiq" placeholder="Type or tap the mic…" enterkeyhint="send" autocomplete="off" aria-label="Your question"><button class="ic snd" data-ai="send" aria-label="Send">${ico.send}</button></div></section></div>`);
+
+/* ---------- language detection ---------- */
+const HIRE=/[\u0900-\u097F]|\b(hai|hain|kya|kaise|kese|kaisa|kyun|kyu|kaha|kahan|kab|kitn[aei]|mujhe|mujhko|mera|meri|mere|nahi|nahin|nhi|karo|karna|karu|karun|kare|bhej\w*|dikh\w*|samajh\w*|samjh\w*|batao|bata|btao|chahiye|wala|wali|aap|tum|hum|yeh|ye|woh|vo|kuch|abhi|sab|sabhi|aur|matlab|madad|theek|thik|banao|banau|banana|bana|dikhao|khol|kholo|chalao|lagao|rakho|hatao|daalo|dalo|kijiye|sikhao|samjhao|kaam|wapas|isme|isko|iska|uska|konsa|kaun|hota|hoti|hoga|sakta|sakte|sakti|raha|rahi|rahe|tarah|liye|waise)\b/i;
+const useHi=q=>AI.lang==='hi'?1:AI.lang==='en'?0:(HIRE.test(q)?1:0);
+const norm=q=>q.toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+
+/* ---------- knowledge base ---------- */
+const K=[
+{id:'hello',w:1,k:['^(hi|hello|hey|namaste|namaskar|hii+|helo)\\b','नमस्ते','हेलो','हैलो'],h:'Namaste! 👋 Bataiye, kis cheez mein madad chahiye?',e:'Hello! 👋 What do you need help with?'},
+{id:'thanks',w:1,k:['thank','thanks','shukriya','dhanyavad','धन्यवाद','शुक्रिया','थैंक'],h:'Khushi hui madad karke! 😊 Aur kuch poochna ho to bejhijhak poochho.',e:'Happy to help! 😊 Ask me anything else anytime.'},
+{id:'what',w:1,k:['who are you','what can you do','tum kaun','aap kaun','kya kar sakte','kya kar sakta','tum kya','aap kya kar'],h:'Main is app ka built-in AI helper hoon. Aap Hinglish ya English mein type karke, ya 🎤 dabake bol ke pooch sakte ho: kaise kuch karna hai, kisi screen ka matlab, ya aapke contacts/leads ke numbers. Jawab ke neeche "Kholo" button se seedha us screen par bhi ja sakte ho.',e:'I\'m the built-in AI helper of this app. Type or tap 🎤 and speak in Hinglish or English: how to do something, what a screen means, or your contact/lead numbers. Use the "Open" button under an answer to jump straight to that screen.'},
+{id:'connect',w:1,k:['connect','connection','\\bqr\\b','device','linked device','\\bapi\\b','access token','phone number id','जोड़','कनेक्ट','डिवाइस','क्यूआर','\\bscan'],go:['connect','Device Connection'],h:'WhatsApp connect karne ke steps:\n1) Home par "WhatsApp Connection" card dabao → Manage.\n2) Device slot mein \"Connect via QR\" dabao, phir phone mein WhatsApp → Linked devices → Link a device se QR scan karo.\n3) Connected dikhne par bhejna shuru karo. Maximum 3 device slots milte hain; hatane ke liye Disconnect dabao.',e:'To connect WhatsApp:\n1) On Home tap the "WhatsApp Connection" card → Manage.\n2) Tap \"Connect via QR\" on a device slot, then scan the QR from WhatsApp → Linked devices → Link a device.\n3) Once it shows Connected you can send. You get up to 3 device slots; tap Disconnect to remove one.'},
+{id:'send',w:.6,k:['send','bhej','\\bmsg\\b','message','massage','मैसेज','भेज','संदेश'],go:['compose','Send Message'],h:'Message bhejne ke liye: Send Message screen kholo → "To" mein contacts chuno → Template chuno → Send now.\nBahut saare contacts ko bhejna ho to Campaign banao: usme delay, schedule aur pause-on-error milta hai.',e:'To send a message: open Send Message → pick who it goes "To" → pick a Template → tap Send now.\nFor many contacts, create a Campaign instead: it adds delay, scheduling and pause-on-error.'},
+{id:'campaign',w:1,k:['campaign','campain','kampain','schedule','bulk','broadcast','bahut saare','sabko','all contacts','mass message','कैंपेन','कैम्पेन','अभियान','शेड्यूल'],go:['cedit','New Campaign','new'],h:'Campaign banane ke steps:\n1) Campaigns → "＋ New Campaign".\n2) Naam likho, Contacts group aur Template chuno.\n3) Delay (Min/Max seconds) set karo.\n4) Chaaho to Schedule on karke date-time daalo, aur "Pause if errors occur" on rakho.\n5) Save Campaign. Phir list se ▶ Run dabao; Live Processing mein Pause/Stop kar sakte ho.',e:'To create a campaign:\n1) Campaigns → "＋ New Campaign".\n2) Enter a name, choose the contacts group and a template.\n3) Set the delay (Min/Max seconds).\n4) Optionally switch on Schedule and pick a date-time; keep "Pause if errors occur" on.\n5) Save Campaign, then tap ▶ Run from the list. You can Pause/Stop in Live Processing.'},
+{id:'delay',w:2,k:['delay','gap','interval','wait','deri','देरी','डिले','अंतराल','seconds','second kya'],go:['cedit','Campaign settings','new'],h:'Delay ka matlab hai har message ke beech ka wait (seconds mein). Min 10 aur Max 30 ka matlab: har message ke baad 10 se 30 second ke beech koi bhi gap. Isse bhejna natural lagta hai aur ban ka risk kam hota hai. Naye number par zyada delay rakhna behtar hai.',e:'Delay is the wait between two messages, in seconds. Min 10 and Max 30 means each message is followed by a random gap of 10-30 seconds. This looks more natural and lowers the risk of a ban. Use a longer delay on a new number.'},
+{id:'live',w:1,k:['live process','\\blive\\b','pause','resume','stop campaign','campaign stop','campaign rok','progress','run kar','▶'],go:['camps','Campaigns'],h:'Campaigns list mein ▶ Run dabao to Live Processing khulta hai: progress ring, Sent / Failed / Pending count. "Pause" se rok sakte ho (phir Resume), "Stop" se campaign band ho jaata hai.',e:'Tap ▶ Run in the Campaigns list to open Live Processing: a progress ring plus Sent / Failed / Pending counts. "Pause" holds it (then Resume), "Stop" ends it.'},
+{id:'contacts',w:1,k:['contact','import','upload','csv','paste','add number','कॉन्टैक्ट','कांटेक्ट','नंबर','इम्पोर्ट','इंपोर्ट','संपर्क'],go:['contacts','Contacts'],h:'Contacts add karne ke liye Contacts screen kholo:\n• Numbers paste karo (ek line mein ek, ya comma se alag; naam optional, jaise "Rahul, 9876543210") aur "Import numbers" dabao.\n• Ya "⬆ Import file" se .csv / .txt file chuno.\nNeeche search se contact dhundh sakte ho.',e:'To add contacts open the Contacts screen:\n• Paste numbers (one per line or comma-separated; name optional, e.g. "Rahul, 9876543210") and tap "Import numbers".\n• Or tap "⬆ Import file" and pick a .csv / .txt file.\nUse the search box to find a contact.'},
+{id:'dupes',w:1.4,k:['duplicate','duplicates','invalid','galat number','repeat number','same number','डुप्लीकेट','डुप्लिकेट','गलत नंबर'],go:['contacts','Contacts'],h:'Contacts screen ke card mein Unique, Invalid aur Duplicates ki ginti dikhti hai. "Remove duplicates" aur "Remove invalid numbers" button se ek tap mein saaf karo. Duplicate number ke aakhri 10 digit se pehchana jaata hai, isliye +91 wala aur bina +91 wala number same maana jaata hai.',e:'The card on the Contacts screen shows counts for Unique, Invalid and Duplicates. Use "Remove duplicates" and "Remove invalid numbers" to clean up in one tap. Duplicates are matched on the last 10 digits, so a number with and without +91 counts as the same.'},
+{id:'template',w:1,k:['template','templet','टेम्पलेट','टेम्प्लेट','टेंप्लेट','\\bname\\b','personalise','personalize','attach','image bhej','button','quick reply'],go:['tb','Create Template','new'],h:'Template banane ke steps: Templates → "＋ Create Template".\n• Naam aur Message likho. Personalise karne ke liye {name} chip dabao: bhejte waqt customer ka naam aa jaata hai.\n• Chaaho to Image, PDF ya Video attach karo.\n• Maximum 3 action buttons jodo (Quick Reply, Website URL, Phone Call).\n• Preview dabake check karo, phir Save Template.',e:'To build a template: Templates → "＋ Create Template".\n• Enter a name and message. Tap the {name} chip to personalise: the customer\'s name is filled in when sent.\n• Optionally attach an Image, PDF or Video.\n• Add up to 3 action buttons (Quick Reply, Website URL, Phone Call).\n• Tap Preview to check, then Save Template.'},
+{id:'groups',w:2,k:['group','groups','segment','ग्रुप','category'],go:['groups','Contact Groups'],h:'Groups screen par naya group banao ("New group name" → Add). Neeche "Assign contacts to a group" mein har contact ke saamne dropdown se group chuno. Campaign banate waqt wahi group select kar sakte ho.',e:'On the Groups screen create a group ("New group name" → Add). Under "Assign contacts to a group" pick a group from each contact\'s dropdown. You can then choose that group when creating a campaign.'},
+{id:'auto',w:1,k:['auto reply','autoreply','auto-reply','automatic reply','keyword','stop word','opt out','opt-out','stop kya','stop likh','\\brule','ऑटो','अपने आप जवाब','ऑटो रिप्लाई'],go:['auto','Auto Reply'],h:'Auto Reply: upar ke switch se on/off karo. Naya rule: "If message contains" mein keyword (jaise price) aur "Reply with" mein jawab likho → Add rule. Har rule ko switch se band kar sakte ho. "STOP" likhne wale contact ko opt-out karne ka switch bhi wahin hai.',e:'Auto Reply: use the top switch to turn it on/off. To add a rule, type a keyword (e.g. price) under "If message contains" and the answer under "Reply with", then tap Add rule. Each rule has its own switch. The "STOP" opt-out switch is there too.'},
+{id:'inbox',w:1,k:['inbox','reply aaya','replies','customer reply','jawab aaya','conversation','chat','reply kaise','reply karu','how to reply','reply to','इनबॉक्स'],go:['inbox','Reply Inbox'],h:'Reply Inbox mein customers ke replies dikhte hain. Kisi chat ko kholo, quick reply chip dabao ya apna jawab likh ke Reply dabao. "➕ Save as lead" se us customer ko Leads mein jod sakte ho.',e:'Reply Inbox lists customer replies. Open a chat, tap a quick-reply chip or type your own answer and tap Reply. "➕ Save as lead" adds that customer to Leads.'},
+{id:'leads',w:1,k:['lead','leads','hot lead','warm','cold','label','stage','लीड'],go:['leads','Leads'],h:'Leads screen par:\n• "＋ Add Lead" se naya lead banao, ya "Import from contacts" se contacts ko leads bana do.\n• Har lead ka Stage (New → Won/Lost), Score (Hot/Warm/Cold), Label aur Follow-up date set hoti hai.\n• Upar chips se stage ya label ke hisaab se filter karo.',e:'On the Leads screen:\n• "＋ Add Lead" creates a lead; "Import from contacts" turns contacts into leads.\n• Each lead has a Stage (New → Won/Lost), Score (Hot/Warm/Cold), Label and Follow-up date.\n• Use the chips at the top to filter by stage or label.'},
+{id:'pipe',w:1.3,k:['pipeline','pipe line','move lead','stage change','conversion','पाइपलाइन'],go:['pipe','Pipeline'],h:'Pipeline mein har stage ke leads dikhte hain. Lead ke saamne ‹ › dabake use pichle ya agle stage mein bhejo. Upar Leads, Won aur Conversion % ek nazar mein dikhta hai.',e:'Pipeline lists the leads in each stage. Tap ‹ › next to a lead to move it back or forward a stage. The top row shows Leads, Won and Conversion %.'},
+{id:'fu',w:1.3,k:['follow up','followup','follow-up','follow','reminder','overdue','फॉलो','फोलो'],go:['fu','Follow-ups'],h:'Follow-ups mein aaj ke aur overdue leads sabse upar dikhte hain. "✓ Done" se follow-up khatam, "+1 day" se kal tak taalo, aur 💬 se chat kholne ka option milta hai. Home par bhi "follow-ups due today" card aata hai.',e:'Follow-ups shows today\'s and overdue leads first. "✓ Done" completes one, "+1 day" snoozes it to tomorrow, and 💬 opens the chat option. Home also shows a "follow-ups due today" card.'},
+{id:'cap',w:1.3,k:['capture','click to chat','click-to-chat','wa.me','\\blink\\b','whatsapp link','link banao','link kaise','lead link','qr poster','लिंक'],go:['cap','Lead Capture'],h:'Lead Capture Link: apna WhatsApp number (country code ke saath, jaise 919876543210) aur pehle se likha message daalo. App ek click-to-chat link bana deta hai: "Copy link" se copy karke website, Instagram bio ya ads mein lagao. Customer tap karega to aapke saath chat khulegi.',e:'Lead Capture Link: enter your WhatsApp number with country code (e.g. 919876543210) and a pre-filled message. The app builds a click-to-chat link: tap "Copy link" and paste it into your website, Instagram bio or ads. Customers who tap it open a chat with you.'},
+{id:'reports',w:1,k:['report','analytics','chart','graph','delivered','read rate','export','रिपोर्ट'],go:['reports','Reports'],h:'Reports mein Sent / Delivered / Read ki ginti, haftey ka chart aur Delivered vs Failed ka percentage dikhta hai. Neeche "Export Report (CSV)" button hai.',e:'Reports shows Sent / Delivered / Read counts, a weekly chart and the Delivered vs Failed percentage. There is an "Export Report (CSV)" button at the bottom.'},
+{id:'block',w:1,k:['block','block number','blocklist','unblock','do not message','ब्लॉक'],go:['block','Blocklist'],h:'Blocklist: More → Blocklist kholo, numbers paste karo (ek line mein ek ya comma se) → "Block numbers". In numbers ko kabhi message nahi jaata, chahe wo kisi group ya campaign mein hon. Wapas karne ke liye "Unblock" dabao.',e:'Blocklist: More → Blocklist, paste numbers (one per line or comma-separated) → "Block numbers". Blocked numbers never receive messages, even if they are in a group or campaign. Tap "Unblock" to undo.'},
+{id:'backup',w:1,k:['backup','restore','back up','data save','data safe','बैकअप'],go:['backup','Backup & Restore'],h:'More → Backup & Restore: "Backup Now" dabao, jo text bane use copy karke kisi safe jagah rakh lo. Restore ke liye wahi text box mein paste karke "Restore from Backup" dabao.',e:'More → Backup & Restore: tap "Backup Now", copy the text it creates and keep it somewhere safe. To restore, paste that text into the box and tap "Restore from Backup".'},
+{id:'settings',w:1,k:['setting','dark mode','dark theme','night mode','language change','quiet hours','सेटिंग','डार्क'],go:['settings','Settings'],h:'More tab (Settings) mein language, Notifications, Dark mode, Quiet hours, Blocklist, Backup aur "Reset all data" milte hain. Dark mode ka switch wahin hai.',e:'The More tab (Settings) has language, Notifications, Dark mode, Quiet hours, Blocklist, Backup and "Reset all data". The Dark mode switch is there.'},
+{id:'notif',w:1,k:['notification','notifications','mark all read','read kaise','bell','alert','नोटिफ','घंटी'],go:['notif','Notifications'],h:'Upar bell icon dabao: naye replies, follow-ups aur campaign updates wahan dikhte hain. "Mark all read" se sab padha hua ho jaata hai, "Clear all" se list saaf.',e:'Tap the bell icon at the top: new replies, follow-ups and campaign updates appear there. "Mark all read" clears the badge and "Clear all" empties the list.'},
+{id:'offline',w:1,k:['offline','internet','no network','sync','ऑफलाइन'],h:'App offline bhi chalta hai aur data aapke device mein save rehta hai. Internet na ho to messages queue mein rehte hain aur internet aate hi aage badhte hain. Home par "Online / Offline" status dikhta hai. Voice se poochne ke liye internet chahiye hota hai.',e:'The app works offline and your data is saved on the device. Without internet, messages wait in a queue and resume when you\'re back online. Home shows an "Online / Offline" status. Voice input needs internet.'},
+{id:'fail',w:1.2,k:['fail','failed','not delivered','nahi gaya','nahi ja raha','error','problem','issue','kaam nahi','फेल'],go:['contacts','Contacts'],h:'Message fail hone ke aam reasons: galat ya inactive number, bahut tez bhejna, ya device disconnect.\nKya karo:\n• Contacts mein "Remove invalid numbers" chalao.\n• Campaign ka delay badhao.\n• Connection screen par device check karo.\n• "Pause if errors occur" on rakho.',e:'Common reasons for failures: wrong or inactive numbers, sending too fast, or a disconnected device.\nWhat to do:\n• Run "Remove invalid numbers" in Contacts.\n• Increase the campaign delay.\n• Check your device on the Connection screen.\n• Keep "Pause if errors occur" on.'},
+{id:'safe',w:1.3,k:['\\bban\\b','\\bbanned\\b','block ho','spam','safe','safety','risk','सुरक्षित','बैन'],h:'Ban ke risk se bachne ke tips:\n• Sirf unhe bhejo jinhone aapse baat karna allow kiya ho.\n• Delay 10-30 second ya zyada rakho; naye number par aur zyada.\n• Ek saath bahut zyada na bhejo, chhote batches mein bhejo.\n• {name} se message personalise karo.\n• STOP likhne walon ko Blocklist mein daalo.\nDhyan rahe: koi bhi tool ban se 100% bachav ki guarantee nahi de sakta.',e:'Tips to reduce ban risk:\n• Only message people who agreed to hear from you.\n• Keep a 10-30 second delay or more; longer on a new number.\n• Send in small batches, not everything at once.\n• Personalise with {name}.\n• Add people who reply STOP to the Blocklist.\nNo tool can guarantee you will never be banned.'},
+{id:'reset',w:1.2,k:['reset','delete all','sab hata','data clear','saaf kar','sab delete'],go:['backup','Backup & Restore'],h:'Settings (More) mein "Reset all data" sab data hata deta hai aur ise wapas nahi kiya ja sakta. Pehle Backup & Restore se backup le lo.',e:'"Reset all data" in Settings (More) wipes everything and cannot be undone. Take a backup first from Backup & Restore.'},
+{id:'screen',w:.5,k:['is screen','ye screen','yeh screen','this screen','is page','ye page','yeh page','this page','kya karu','kya karna','what do i do','where am i','confused','samajh nahi','samjh nahi','kuch samajh','समझ','कन्फ्यूज','help','madad','मदद','guide']}
+];
+K.forEach(x=>x.re=x.k.map(s=>new RegExp(s,'iu')));
+
+/* what each screen is for (used for "is screen par kya karu?") */
+const SCR={
+home:['Home: yahan se saare features khulte hain. Upar performance aur connection status, beech mein Main Features aur Lead Management, neeche Tools & Safety. "＋ New Campaign" button se seedha campaign shuru kar sakte ho.','Home: every feature opens from here. Performance and connection status are on top, then Main Features and Lead Management, then Tools & Safety. The "＋ New Campaign" button starts a campaign directly.',['WhatsApp kaise connect karu?','Campaign kaise banau?','Contacts kaise import karu?']],
+connect:['Device Connection: yahan WhatsApp ko QR ya API se jodte ho. Max 3 device slots hain.','Device Connection: link WhatsApp via QR or API here. There are 3 device slots.',['QR kaise scan karu?','API connect kaise hota hai?','Device kaise hataun?']],
+contacts:['Contacts: numbers paste ya file se import karo, duplicates aur invalid numbers saaf karo.','Contacts: import numbers by pasting or from a file, then clean duplicates and invalid numbers.',['Contacts kaise import karu?','Duplicate kaise hataun?','Kitne contacts hain?']],
+tpls:['Templates: aapke saved message templates ki list. Edit, Delete ya naya banao.','Templates: your saved message templates. Edit, delete or create a new one.',['Template kaise banau?','{name} kya hota hai?','Button kaise jodun?']],
+tb:['Template Builder: naam, message, attachment aur max 3 buttons set karo, phir Save.','Template Builder: set the name, message, attachment and up to 3 buttons, then Save.',['{name} kaise use karu?','Image kaise attach karu?','Button kaise jodun?']],
+compose:['Send Message: contacts aur template chuno, phir Send now. Bahut saare contacts ke liye Campaign behtar hai.','Send Message: pick contacts and a template, then Send now. Use a Campaign for many contacts.',['Campaign kaise banau?','Ban se kaise bachu?','Template kaise banau?']],
+camps:['Campaigns: sabhi campaigns ki list. Edit, ▶ Run ya delete kar sakte ho.','Campaigns: all your campaigns. Edit, ▶ Run or delete them.',['Campaign kaise banau?','Delay kya hota hai?','Campaign kaise chalau?']],
+cedit:['Campaign editor: naam, group, template, delay, schedule aur error pe pause set karo.','Campaign editor: set the name, group, template, delay, schedule and pause-on-error.',['Delay kya hota hai?','Schedule kaise karu?','Ban se kaise bachu?']],
+live:['Live Processing: campaign ka progress. Pause/Resume ya Stop kar sakte ho.','Live Processing: campaign progress. You can Pause/Resume or Stop.',['Pause kaise karu?','Failed messages kyun?','Report kahan dekhu?']],
+reports:['Reports: Sent, Delivered, Read aur Failed ka chart.','Reports: charts for Sent, Delivered, Read and Failed.',['Failed kyun hote hain?','Report export kaise karu?','Delivered kya hota hai?']],
+inbox:['Reply Inbox: customers ke replies. Chat kholo aur jawab do.','Reply Inbox: customer replies. Open a chat and respond.',['Reply kaise karu?','Lead kaise banau?','Auto reply kaise lagau?']],
+chat:['Chat: customer ke saath baatcheet. Quick reply ya apna message bhejo, "Save as lead" se lead banao.','Chat: your conversation with a customer. Send a quick reply or your own message; "Save as lead" adds them to Leads.',['Lead kaise banau?','Auto reply kaise lagau?','Follow-up kaise karu?']],
+settings:['Settings: language, notifications, dark mode, backup, blocklist aur reset.','Settings: language, notifications, dark mode, backup, blocklist and reset.',['Dark mode kaise lagau?','Backup kaise lu?','Blocklist kya hai?']],
+leads:['Leads: aapke saare leads. Search, filter, naya lead ya contacts se import.','Leads: all your leads. Search, filter, add one or import from contacts.',['Lead kaise add karu?','Hot lead kya hota hai?','Pipeline kaise dekhu?']],
+lead:['Lead Details: naam, number, stage, score, label, follow-up date aur notes set karo.','Lead Details: set the name, number, stage, score, label, follow-up date and notes.',['Stage kya hota hai?','Follow-up kaise set karu?','Label kaise banau?']],
+pipe:['Pipeline: stage ke hisaab se leads. ‹ › se stage badlo.','Pipeline: leads by stage. Use ‹ › to change a stage.',['Lead stage kaise badlu?','Conversion kya hota hai?','Follow-up kahan dekhu?']],
+fu:['Follow-ups: aaj ke aur aane wale follow-ups.','Follow-ups: today\'s and upcoming follow-ups.',['Follow-up done kaise karu?','Follow-up kaise taalu?','Lead kaise banau?']],
+cap:['Lead Capture: click-to-chat link banao jo website ya bio mein laga sako.','Lead Capture: build a click-to-chat link for your website or bio.',['Link kaise copy karu?','Ye link kya karta hai?','Lead kaise banta hai?']],
+notif:['Notifications: replies, follow-ups aur campaign updates.','Notifications: replies, follow-ups and campaign updates.',['Sab read kaise karu?','Follow-up kaise karu?','Notification kaise band karu?']],
+block:['Blocklist: jin numbers ko kabhi message nahi bhejna.','Blocklist: numbers that must never get a message.',['Number kaise block karu?','Unblock kaise karu?','Ban se kaise bachu?']],
+history:['Message History: purane campaigns ka Sent/Failed record.','Message History: Sent/Failed records of past campaigns.',['Failed kyun hote hain?','Report kahan dekhu?','Campaign kaise banau?']],
+groups:['Contact Groups: groups banao aur contacts ko assign karo.','Contact Groups: create groups and assign contacts.',['Group kaise banau?','Contact ko group mein kaise daalu?','Campaign mein group kaise chunu?']],
+auto:['Auto Reply: keyword rules jo apne aap jawab bhejte hain.','Auto Reply: keyword rules that reply automatically.',['Auto reply kaise lagau?','STOP kya karta hai?','Rule kaise hataun?']],
+backup:['Backup & Restore: data ka backup text banao aur wapas laao.','Backup & Restore: create a text backup and restore it.',['Backup kaise lu?','Restore kaise karu?','Data safe hai?']],
+editor:['Image Editor: image par text, filter aur sticker lagao.','Image Editor: add text, filters and stickers to an image.',['Image kaise attach karu?','Template kaise banau?','Crop kaise karu?']]
+};
+const topics=['WhatsApp kaise connect karu?','Campaign kaise banau?','Contacts kaise import karu?','Template kaise banau?','Ban se kaise bachu?','Kitne contacts hain?'];
+
+/* ---------- answering ---------- */
+function facts(q,hi){
+ const T=(h,e)=>hi?h:e,n=uniq().length,dup=S.contacts.length-n,inv=S.contacts.filter(c=>!ok(c[1])).length,dv=S.dev.filter(Boolean).length,L=S.leads,hot=L.filter(l=>l.sc==='Hot').length,act=S.camps.filter(c=>c.st!=='Done').length;
+ const out=[],has=r=>r.test(q),all=!has(/contact|number|lead|campaign|device|follow|block|notif|कॉन्टैक्ट|लीड|कैंपेन|डिवाइस/i);
+ if(all||has(/contact|number|कॉन्टैक्ट/i))out.push(T(`👥 Contacts: ${n} unique (duplicates ${dup}, invalid ${inv})`,`👥 Contacts: ${n} unique (duplicates ${dup}, invalid ${inv})`));
+ if(all||has(/lead|लीड/i))out.push(T(`🎯 Leads: ${L.length} total, ${hot} hot`,`🎯 Leads: ${L.length} total, ${hot} hot`));
+ if(all||has(/campaign|कैंपेन/i))out.push(T(`🚀 Campaigns: ${S.camps.length} total, ${act} active`,`🚀 Campaigns: ${S.camps.length} total, ${act} active`));
+ if(all||has(/device|डिवाइस/i))out.push(T(`📱 Devices connected: ${dv} of 3`,`📱 Devices connected: ${dv} of 3`));
+ if(all||has(/follow/i))out.push(T(`⏰ Follow-ups due: ${due()}`,`⏰ Follow-ups due: ${due()}`));
+ if(all||has(/block/i))out.push(T(`🚫 Blocked numbers: ${S.block.length}`,`🚫 Blocked numbers: ${S.block.length}`));
+ if(has(/notif/i))out.push(T(`🔔 Unread notifications: ${unread()}`,`🔔 Unread notifications: ${unread()}`));
+ return T('Aapke app ka abhi ka hisaab:\n','Here is where your app stands right now:\n')+out.join('\n');
+}
+function answer(raw){
+ const hi=useHi(raw),q=norm(raw),T=(h,e)=>hi?h:e;
+ if(/kitn|how many|\bcount\b|\btotal\b|number of|कितन|\bstatus\b|summary|stats|hisab|hisaab/i.test(q)&&(/contact|number|lead|campaign|device|follow|block|notif|कॉन्टैक्ट|लीड|कैंपेन|डिवाइस|summary|status|stats|hisab|hisaab|kitna kaam|sab/i.test(q)))return{text:facts(q,hi)};
+ let best=null,bs=0;
+ for(const it of K){let s=0;for(const re of it.re){const m=q.match(re);if(m&&m[0])s+=Math.max(3,m[0].length)}s*=it.w;if(s>bs){bs=s;best=it}}
+ if(!best||bs<3)return{text:T('Mujhe ye poori tarah samajh nahi aaya 🙏 Aap aise pooch sakte ho: "campaign kaise banau", "contacts import kaise karu" ya "delay kya hota hai". Neeche se koi topic bhi chun sakte ho.','I did not fully get that 🙏 Try something like "how do I create a campaign", "how to import contacts" or "what is delay". You can also pick a topic below.'),chips:topics};
+ if(best.id==='screen'){const s=SCR[R]||SCR.home;return{text:T(s[0],s[1])+T('\n\nAap neeche se koi sawaal chun sakte ho, ya apna sawaal likho/bolo.','\n\nPick a question below, or type/say your own.'),chips:s[2]}}
+ const go=best.go?[[best.go[0],T('Kholo: ','Open: ')+best.go[1],best.go[2]]]:null;
+ return{text:T(best.h,best.e),go};
+}
+
+/* ---------- UI ---------- */
+function paint(){
+ const m=$q('#aim');
+ m.innerHTML=AI.msgs.map(x=>`<div class="am ${x.who}">${esc(x.text)}${(x.go||[]).map(g=>`<button class="chip aigo" data-ai="go" data-g="${esc(g[0]+'|'+(g[2]??''))}">${esc(g[1])}</button>`).join('')}</div>`).join('')+(AI.typing?'<div class="am bot typ" aria-label="Typing"><i></i><i></i><i></i></div>':'');
+ m.scrollTop=m.scrollHeight;
+}
+function chips(list){$q('#aic').innerHTML=list.map(t=>`<button class="chip" data-ai="chip" data-t="${esc(t)}">${esc(t)}</button>`).join('')}
+function ctxChips(){return (SCR[R]||SCR.home)[2].concat(['Is screen par kya karu?'])}
+function say(text){
+ if(!(AI.speak||AI.voice)||!('speechSynthesis' in window))return;
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/[\p{Extended_Pictographic}\u2190-\u21FF\u2022\uFE0F{}]/gu,'').replace(/\n+/g,'. '));u.lang=HIRE.test(text)||AI.lang==='hi'?'hi-IN':'en-IN';u.rate=1;speechSynthesis.speak(u)}catch(e){}
+}
+async function ask(text){
+ text=text.trim();if(!text)return;
+ AI.msgs.push({who:'me',text});$q('#aiq').value='';AI.typing=1;paint();
+ let r=null;
+ if(AI_ENDPOINT){try{const res=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:text,screen:R,lang:AI.lang})});const j=await res.json();if(j&&j.reply)r={text:j.reply}}catch(e){}}
+ if(!r)r=answer(text);
+ setTimeout(()=>{AI.typing=0;AI.msgs.push({who:'bot',text:r.text,go:r.go});paint();chips(r.chips||ctxChips());say(r.text);AI.voice=0},AI_ENDPOINT?0:450);
+}
+function open(){
+ const el=$q('#ai');el.hidden=false;
+ if(!AI.booted){AI.booted=1;AI.msgs.push({who:'bot',text:'Namaste! 👋 Main aapka AI helper hoon.\nKuch bhi poochho, Hinglish ya English mein: type karke ya 🎤 dabake bol ke.\n\nHi! Ask me anything about this app: I\'ll explain it step by step.'})}
+ paint();chips(ctxChips());
+ if(matchMedia('(hover:hover)').matches)$q('#aiq').focus();
+}
+function close(){$q('#ai').hidden=true;if(AI.rec)try{AI.rec.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function listen(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition,btn=$q('#aimic');
+ const bot=t=>{AI.msgs.push({who:'bot',text:t});paint()};
+ if(!SR){bot('Is browser mein voice input support nahi hai. Chrome ya Safari use karo, ya type karke poochho.\n\nVoice input is not supported in this browser. Use Chrome or Safari, or type your question.');return}
+ if(AI.rec){AI.rec.stop();return}
+ try{speechSynthesis.cancel()}catch(e){}
+ const r=new SR();AI.rec=r;r.lang=AI.lang==='en'?'en-IN':'hi-IN';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+ r.onstart=()=>{btn.classList.add('on');btn.setAttribute('aria-pressed','true');$q('#aiq').placeholder='Listening… bolo'};
+ r.onresult=e=>{let t='';for(const x of e.results)t+=x[0].transcript;$q('#aiq').value=t;if(e.results[e.results.length-1].isFinal){AI.voice=1;ask(t)}};
+ r.onerror=e=>{const m={'not-allowed':'Mic ki permission allow karo (browser ke address bar ke lock icon se), phir dobara try karo.\nPlease allow microphone access and try again.','service-not-allowed':'Mic ki permission allow karo, phir dobara try karo.\nPlease allow microphone access.','no-speech':'Kuch sunai nahi diya. Mic dabake phir se bolo.\nI did not hear anything. Tap the mic and speak again.','network':'Voice ke liye internet chahiye. Type karke poochh sakte ho.\nVoice needs internet. You can type instead.','audio-capture':'Mic nahi mila. Device ka mic check karo.\nNo microphone found.'}[e.error];if(m&&e.error!=='aborted')bot(m)};
+ r.onend=()=>{AI.rec=null;btn.classList.remove('on');btn.setAttribute('aria-pressed','false');$q('#aiq').placeholder='Type or tap the mic…'};
+ try{r.start()}catch(e){AI.rec=null}
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-ai]');if(!t)return;const a=t.dataset.ai;
+ if(a==='open')open();
+ else if(a==='close')close();
+ else if(a==='send')ask($q('#aiq').value);
+ else if(a==='chip')ask(t.dataset.t);
+ else if(a==='mic')listen();
+ else if(a==='speak'){AI.speak=!AI.speak;t.setAttribute('aria-pressed',AI.speak?'true':'false');if(!AI.speak)try{speechSynthesis.cancel()}catch(x){}}
+ else if(a==='lang'){AI.lang={auto:'hi',hi:'en',en:'auto'}[AI.lang];t.textContent={auto:'Auto',hi:'Hinglish',en:'English'}[AI.lang]}
+ else if(a==='go'){const [r,arg]=t.dataset.g.split('|');close();window.T=null;go(r,arg||undefined)}
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$q('#ai').hidden)close();
+ if(e.key==='Enter'&&e.target.id==='aiq'){e.preventDefault();ask(e.target.value)}
+});
+window.__ai={answer,open};
+})();
+</script></body></html>

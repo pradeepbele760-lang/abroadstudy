@@ -1,0 +1,16 @@
+{
+  "name": "whatsapp-marketing-pro",
+  "version": "1.0.0",
+  "description": "WhatsApp Marketing Pro - QR device linking, campaigns, inbox, auto-reply",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "demo": "MOCK=1 node server.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.0.0-rc14",
+    "pino": "^9.0.0",
+    "qrcode": "^1.5.4"
+  }
+}

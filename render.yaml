@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: whatsapp-marketing-pro
+    runtime: docker
+    plan: starter
+    disk: { name: data, mountPath: /data, sizeGB: 1 }
+    envVars:
+      - { key: APP_TOKEN, sync: false }
+      - { key: DATA_DIR, value: /data }
